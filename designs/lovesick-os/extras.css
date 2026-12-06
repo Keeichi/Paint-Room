@@ -32,8 +32,8 @@
 :where(.ls-window) {
   background: var(--pr-surface); color: var(--pr-ink);
   border: 2px solid var(--pr-x-lovesick-os-frame);
-  box-shadow: inset 0 0 0 2px var(--pr-x-lovesick-os-frame-inner), var(--pr-shadow-md);
-  padding: 2px;
+  box-shadow: inset 0 0 0 4px var(--pr-x-lovesick-os-frame-inner), var(--pr-shadow-md);
+  padding: 4px;
   display: flex; flex-direction: column;
 }
 :where(.ls-window__bar) {
@@ -41,6 +41,8 @@
   min-height: 26px; padding: 2px 4px 2px 6px;
   background: var(--pr-x-lovesick-os-titlebar); color: var(--pr-x-lovesick-os-on-titlebar);
   border-bottom: 2px solid var(--pr-x-lovesick-os-frame);
+  box-shadow: 0 4px 0 var(--pr-x-lovesick-os-frame-inner);
+  margin-bottom: 4px;
   font: var(--pr-weight-body) var(--pr-size-sm)/1 var(--pr-font-body);
 }
 :where(.ls-window__bar)::before {
@@ -83,6 +85,8 @@
   display: flex; align-items: stretch; gap: 4px; padding: 4px;
   background: var(--pr-x-lovesick-os-titlebar);
   border-top: 2px solid var(--pr-x-lovesick-os-frame);
+  box-shadow: inset 0 4px 0 var(--pr-x-lovesick-os-frame-inner);
+  padding-top: 8px;
   font: var(--pr-size-sm)/1 var(--pr-font-body); color: var(--pr-x-lovesick-os-on-titlebar);
   overflow-x: auto;
 }

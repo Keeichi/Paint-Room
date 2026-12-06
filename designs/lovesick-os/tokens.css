@@ -97,7 +97,7 @@
 
   /* Extras: Lovesick OS only (used by extras.css) */
   --pr-x-lovesick-os-frame:       light-dark(#8b7af0, #8b7af0);
-  --pr-x-lovesick-os-frame-inner: light-dark(#8fe6ec, #76e6f1);
+  --pr-x-lovesick-os-frame-inner: light-dark(#4fd2e6, #5fe3f0);
   --pr-x-lovesick-os-titlebar:    light-dark(#e6d6fb, #3d1f74);
   --pr-x-lovesick-os-on-titlebar: light-dark(#2b1c7c, #fbefff);
   --pr-x-lovesick-os-icon:        light-dark(#4a30d4, #ff8cd9);
