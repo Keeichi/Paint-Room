@@ -13,3 +13,9 @@
   with `publish_files`, sending each repo file at its repo path (`index.html`,
   `foundation/base.css`, `designs/index.json`, `designs/<id>/*`).
 - Don't change `foundation/base.css` for one design; changes there affect all.
+- Live style: `live.json` maps slots (`current`, ...) to design ids;
+  `.github/workflows/publish-live.yml` builds `npm/dist/` with
+  `scripts/build-live.mjs` and publishes npm package `paint-room`, served at
+  `cdn.jsdelivr.net/npm/paint-room@1/<slot>.css` and `.../designs/<id>.css`.
+  Artifact CSP blocks raw GitHub, jsDelivr `/gh/` and GitHub Pages; npm via
+  jsDelivr or unpkg is allowed. Include `live.json` when republishing the gallery.

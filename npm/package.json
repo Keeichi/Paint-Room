@@ -1,0 +1,11 @@
+{
+  "name": "paint-room",
+  "version": "0.0.0",
+  "description": "Live Paint Room stylesheets for Claude artifacts. Built and published automatically from the Paint-Room repo; do not edit by hand.",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/Keeichi/Paint-Room.git", "directory": "npm" },
+  "homepage": "https://github.com/Keeichi/Paint-Room#readme",
+  "style": "dist/current.css",
+  "files": ["dist"],
+  "keywords": ["css", "design-tokens", "theme"]
+}

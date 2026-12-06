@@ -65,6 +65,9 @@ h1{font:800 clamp(40px,6vw,64px)/1.02 Archivo,sans-serif;letter-spacing:-.03em;m
 .bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
 .note{color:var(--mute);font-size:14px}
 .empty{padding:40px 0;color:var(--mute)}
+.live{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:20px 0 0;padding:12px 14px;border-radius:10px;background:rgb(0 0 0/.16)}
+.live button{min-height:44px;padding:0 16px;font:700 15px Archivo,sans-serif;border-radius:8px;border:0;background:var(--wall-ink);color:#141414;cursor:pointer}
+.live button:focus-visible{outline:3px solid var(--wall-ink);outline-offset:2px}
 .toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 .foot .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
@@ -88,6 +91,7 @@ h1{font:800 clamp(40px,6vw,64px)/1.02 Archivo,sans-serif;letter-spacing:-.03em;m
         <li><b>2</b><span>Press <strong>Copy CSS</strong> and paste it at the top of your page's <code>&lt;style&gt;</code>.</span></li>
         <li><b>3</b><span>Add <code>class="pr"</code> to <code>&lt;body&gt;</code>.</span></li>
       </ol>
+      <p class="live" id="live" hidden><span>Live style right now: <strong id="liveName"></strong>. Link it once and the page follows whatever you set in <code>live.json</code>.</span><button type="button" data-live="current">Copy live link</button></p>
       <nav class="rack" id="rack" aria-label="Designs"></nav>
     </div>
     <div class="fig" aria-hidden="true"><svg id="fan" class="fan"></svg></div>
@@ -171,7 +175,7 @@ const render = designs => {
         <div class="head">
           <div><h2>${esc(d.name)}</h2><p>${esc(d.description)}</p>
             <div class="tags">${(d.tags || []).map(t => `<span>${esc(t)}</span>`).join('')}</div></div>
-          <div class="acts"><button type="button" data-copy="all" data-id="${esc(d.id)}">Copy CSS</button><button type="button" class="alt" data-copy="tokens" data-id="${esc(d.id)}">Tokens only</button></div>
+          <div class="acts"><button type="button" data-copy="all" data-id="${esc(d.id)}">Copy CSS</button><button type="button" class="alt" data-copy="tokens" data-id="${esc(d.id)}">Tokens only</button><button type="button" class="alt" data-live="designs/${esc(d.id)}">Copy pinned link</button></div>
         </div>
         <div class="grid">
           <div class="chip light" data-design="${esc(d.id)}" data-chip></div>
@@ -210,7 +214,16 @@ const drawFan = data => { if (data) fanData = data; const W = s.clientWidth, H =
 const fanObs = new ResizeObserver(() => drawFan());
 fanObs.observe(s);
 
+const LIVE = 'https://cdn.jsdelivr.net/npm/paint-room@1/';
+// The ?h= part changes every hour, so browsers re-check at least hourly instead of keeping a week-old copy.
+const liveTag = file => `<script>document.write('<link rel="stylesheet" href="${LIVE}${file}.css?h='+Math.floor(Date.now()/36e5)+'">')</` + `script>`;
 document.addEventListener('click', async e => {
+  const l = e.target.closest('[data-live]');
+  if (l) {
+    try { await navigator.clipboard.writeText(liveTag(l.dataset.live)); toast(l.dataset.live === 'current' ? 'Live link copied' : 'Pinned link copied'); }
+    catch { toast('Copy was blocked by the browser'); }
+    return;
+  }
   const b = e.target.closest('[data-copy]'); if (!b) return;
   const id = b.dataset.id, css = b.dataset.copy === 'all' ? `${texts[id]}\n\n${baseText}` : texts[id];
   try { await navigator.clipboard.writeText(css); toast(b.dataset.copy === 'all' ? 'Tokens and base copied' : 'Tokens copied'); }
@@ -229,6 +242,11 @@ document.addEventListener('click', async e => {
       return { ...meta, id };
     }));
     render(designs);
+    try {
+      const live = await (await fetch('live.json')).json();
+      const cur = designs.find(d => d.id === live.current);
+      if (cur) { document.getElementById('liveName').textContent = cur.name; document.getElementById('live').hidden = false; }
+    } catch {}
   } catch (err) {
     document.getElementById('status').textContent = 'Could not load the designs. If you opened this file directly, serve the repo folder instead (for example: python3 -m http.server).';
   }

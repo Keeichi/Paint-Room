@@ -23,9 +23,54 @@ designs/
                          optional era components (paste after base.css)
 ```
 
-## Use a design in an artifact
+## Live style: switch every artifact at once
 
-Artifacts can't load stylesheets from this repo, so a design is pasted in.
+Instead of pasting CSS, an artifact can **link** to one shared stylesheet.
+Change which design that stylesheet holds, and every artifact that links to it
+changes too, without republishing any of them.
+
+Put this in the artifact's `<head>`, and `class="pr"` on `<body>`:
+
+```html
+<script>document.write('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/paint-room@1/current.css?h='+Math.floor(Date.now()/36e5)+'">')</script>
+```
+
+(The gallery's **Copy live link** button copies exactly this.)
+
+**To switch the style:** edit [`live.json`](live.json) on GitHub, change the
+design id, and commit to `main`:
+
+```json
+{ "current": "starter" }
+```
+
+A GitHub Action then builds the stylesheet, publishes it to npm as the
+`paint-room` package, and clears jsDelivr's cache. Artifacts pick it up within
+about an hour (usually minutes; the `?h=` part makes browsers re-check every
+hour instead of keeping a week-old copy).
+
+**Why npm?** Claude artifacts may only load stylesheets from a few
+library hosts (cdnjs, `cdn.jsdelivr.net/npm/`, unpkg). Files straight from
+GitHub (`raw.githubusercontent.com`, `cdn.jsdelivr.net/gh/`, GitHub Pages) are
+blocked, so the repo publishes an npm package that jsDelivr serves.
+
+Other files in the package:
+
+- `designs/<id>.css`: one design, pinned. An artifact that links
+  `paint-room@1/designs/starter.css` stays Starter whatever `current` says.
+- More slots: add a line to `live.json`, e.g. `"work": "starter"`, and link
+  `paint-room@1/work.css` from a group of artifacts to switch them separately.
+
+Each file is the design's `tokens.css`, then `foundation/base.css`, then the
+design's `extras.css` if it has one. Rebuild locally with
+`node scripts/build-live.mjs` (output in `npm/dist/`, not committed).
+
+One-time setup (already done if the Action is green): see
+[npm/SETUP.md](npm/SETUP.md).
+
+## Use a design in an artifact (paste)
+
+To freeze an artifact's look so it never changes, paste the CSS instead.
 
 1. Open the gallery and press **Copy CSS** on the design you want. That copies
    the design's `tokens.css` followed by `foundation/base.css`.
