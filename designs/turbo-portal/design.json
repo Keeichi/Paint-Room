@@ -1,0 +1,7 @@
+{
+  "id": "turbo-portal",
+  "name": "Turbo Portal",
+  "description": "A circa-2000 game publisher's front page: deep navy, royal blue panels in periwinkle frames, gold and orange buttons, slanted condensed headlines and small dense Verdana. Optional era components live in extras.css.",
+  "tags": ["Y2K", "game portal", "dark-first", "dense"],
+  "modes": "both"
+}
