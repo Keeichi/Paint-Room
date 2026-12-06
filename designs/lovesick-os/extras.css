@@ -16,6 +16,12 @@
    .ls-meter             stat readout: __label, __value, __bar (--value: 0-100)
    .ls-list              menu list with square bullets; li[aria-current] is picked
    .ls-sunset            vaporwave backdrop: striped sun over a neon grid
+   .ls-float             decorative drifting element (pixel icons on a backdrop)
+
+   Motion is built in: windows pop open in turn and lift on hover, buttons
+   hop, icons grow under the pointer, meters fill up, chat bubbles pop in,
+   the desktop dots and sunset grid scroll. All of it stops for visitors who
+   ask their system for reduced motion (base.css handles that).
    ========================================================================== */
 
 :where(.ls-day)   { color-scheme: light; }
@@ -177,7 +183,8 @@
 :where(.ls-meter__value small) { font: var(--pr-size-sm) var(--pr-font-body); color: var(--pr-ink-muted); }
 :where(.ls-meter__bar) {
   height: 14px; margin-bottom: 4px; background: var(--pr-surface-2); border: 2px solid var(--pr-x-lovesick-os-frame);
-  background-image: linear-gradient(90deg, var(--pr-chart-2) calc(var(--value, 50) * 1%), transparent 0);
+  background-image: linear-gradient(90deg, var(--pr-chart-2) calc(var(--pr-x-lovesick-os-fill) * 1%), transparent 0);
+  --pr-x-lovesick-os-fill: var(--value, 50);
 }
 
 /* Menu list ------------------------------------------------------------- */
@@ -218,3 +225,71 @@
   -webkit-mask: linear-gradient(transparent, #000 35%);
           mask: linear-gradient(transparent, #000 35%);
 }
+
+/* Motion ---------------------------------------------------------------- */
+@property --pr-x-lovesick-os-fill { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+/* Pixel icons grow under the pointer (on top of their own loop). */
+:where(.ls-pix) { transition: transform 180ms var(--pr-ease); }
+:where(.ls-pix:hover, .ls-icon:hover .ls-pix, .ls-icon:focus-visible .ls-pix,
+       a:hover > .ls-pix, button:hover > .ls-pix) { transform: scale(1.35); }
+:where(.ls-icon__art) { transition: transform var(--pr-duration) var(--pr-ease); }
+:where(.ls-icon:hover) .ls-icon__art { transform: translateY(-3px); }
+
+/* Windows pop open one after another, then lift when hovered. */
+:where(.ls-window) {
+  animation: ls-pop 420ms var(--pr-ease) backwards;
+  transition: transform var(--pr-duration) var(--pr-ease), box-shadow var(--pr-duration) var(--pr-ease);
+}
+:where(.ls-window:nth-child(2)) { animation-delay: 90ms; }
+:where(.ls-window:nth-child(3)) { animation-delay: 180ms; }
+:where(.ls-window:nth-child(4)) { animation-delay: 270ms; }
+:where(.ls-window:nth-child(n+5)) { animation-delay: 360ms; }
+:where(.ls-window:hover) {
+  transform: translate(-2px, -2px);
+  box-shadow: inset 0 0 0 4px var(--pr-x-lovesick-os-frame-inner), var(--pr-shadow-lg);
+}
+/* A soft shine runs across each title bar every few seconds. */
+:where(.ls-window__bar) {
+  background-image: linear-gradient(100deg, transparent 40%, rgb(255 255 255 / .55) 50%, transparent 60%);
+  background-size: 300% 100%; background-repeat: no-repeat;
+  animation: ls-shine 4.5s linear infinite;
+}
+:where(.ls-window__bar)::before { animation: ls-blink 1.6s steps(1, end) infinite; }
+
+/* Buttons and tabs hop; badges jiggle. */
+:where(.pr-btn, .ls-start, .ls-task, .ls-window__btns > *) { transition: transform var(--pr-duration) var(--pr-ease), box-shadow var(--pr-duration) var(--pr-ease), background var(--pr-duration); }
+:where(.pr-btn:hover, .ls-start:hover, .ls-task:hover) { transform: translateY(-3px); box-shadow: var(--pr-shadow-md); }
+:where(.pr-btn:active, .ls-start:active, .ls-task:active) { transform: translateY(1px); box-shadow: none; }
+:where(.ls-window__btns > *:hover) { transform: scale(1.15); }
+:where(.ls-start:hover)::before { display: inline-block; animation: ls-pix-beat .5s steps(1, end) infinite; }
+:where(.pr-badge:hover) { animation: ls-pix-wiggle .4s steps(1, end) infinite; }
+:where(.pr-card) { transition: transform var(--pr-duration) var(--pr-ease); }
+:where(.pr-card:hover) { transform: translateY(-3px); }
+:where(.ls-list > li) { transition: translate var(--pr-duration) var(--pr-ease); }
+:where(.ls-list > li:hover) { translate: 4px 0; }
+
+/* Meters fill up, chat bubbles pop in. */
+:where(.ls-meter__bar) { animation: ls-fill 1.1s var(--pr-ease) 300ms backwards; }
+:where(.ls-bubble) { animation: ls-pop 360ms var(--pr-ease) backwards; }
+:where(.ls-bubble:nth-child(2)) { animation-delay: 500ms; }
+:where(.ls-bubble:nth-child(3)) { animation-delay: 1000ms; }
+:where(.ls-bubble:nth-child(4)) { animation-delay: 1500ms; }
+:where(.ls-bubble:nth-child(n+5)) { animation-delay: 2000ms; }
+
+/* Backdrops keep moving. */
+:where(.ls-desktop) { animation: ls-dots 6s linear infinite; }
+:where(.ls-sunset)::before { animation: ls-glow 3s ease-in-out infinite alternate; }
+:where(.ls-sunset)::after { animation: ls-grid 1.4s linear infinite; }
+:where(.ls-float) { display: inline-block; animation: ls-float 5s ease-in-out infinite alternate; }
+:where(.ls-float:nth-of-type(2n)) { animation-duration: 6.5s; animation-delay: -2s; }
+:where(.ls-float:nth-of-type(3n)) { animation-duration: 4.2s; animation-delay: -1s; }
+
+@keyframes ls-pop   { from { opacity: 0; transform: translateY(12px) scale(.94); } }
+@keyframes ls-shine { 0% { background-position: 150% 0; } 30%, 100% { background-position: -50% 0; } }
+@keyframes ls-blink { 0% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes ls-fill  { from { --pr-x-lovesick-os-fill: 0; } }
+@keyframes ls-dots  { to { background-position: 16px 16px, 0 0; } }
+@keyframes ls-glow  { to { filter: brightness(1.18) saturate(1.25); scale: 1.04; } }
+@keyframes ls-grid  { to { background-position: 50% 0, 0 22px; } }
+@keyframes ls-float { 0% { translate: 0 0; } 100% { translate: 6px -18px; } }
