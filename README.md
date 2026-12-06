@@ -19,6 +19,8 @@ designs/
   starter/               the template design: copy it to start a new one
     tokens.css           the design's tokens (and its Google Fonts @import)
     design.json          name, description, tags, modes
+  turbo-portal/          Y2K game-portal design; also has extras.css,
+                         optional era components (paste after base.css)
 ```
 
 ## Use a design in an artifact

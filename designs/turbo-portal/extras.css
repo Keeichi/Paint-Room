@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Turbo Portal extras: optional era components. Paste after tokens.css and
+   base.css. Everything reads tokens only, and sits in :where() like
+   base.css, so your own rules win.
+
+   .tp-night / .tp-day   force one mood on a region (a white sidebar inside
+                          the navy portal, or a blue panel on a light page)
+   .tp-head              slanted title + tracked subtitle + rule ending in a node
+   .tp-tabs              top tab bar with pipe-separated links
+   .tp-panel             framed panel with swooping corners (--tab for a label tab)
+   .tp-vtab              orange vertical tab button ("BUY")
+   .tp-go                beveled select + GO button row
+   .tp-links             dense underlined link list with gold bullets
+   .tp-feature           product row with a gold swoosh behind the title
+   ========================================================================== */
+
+:where(.tp-night) { color-scheme: dark; }
+:where(.tp-day)   { color-scheme: light; }
+:where(.tp-night, .tp-day) { color: var(--pr-ink); }
+
+/* Heading with node rule ------------------------------------------------ */
+:where(.tp-head) { display: inline-grid; justify-items: start; margin: 0 0 var(--pr-space-4); max-width: 100%; }
+:where(.tp-head) > :where(h1, h2, h3, h4, .tp-head__title) {
+  margin: 0; font: var(--pr-weight-display) var(--pr-size-xl)/var(--pr-leading-tight) var(--pr-font-display);
+  color: var(--pr-x-turbo-portal-node); letter-spacing: var(--pr-tracking-display);
+}
+:where(.tp-head__sub) {
+  margin: .12em 0 0 1.6em; font: 700 var(--pr-size-sm)/1.1 var(--pr-x-turbo-portal-font-sub);
+  text-transform: uppercase; letter-spacing: .32em; color: var(--pr-ink);
+}
+:where(.tp-head)::after {
+  content: ""; justify-self: stretch; min-width: 180px; height: 12px; margin-top: 2px;
+  background:
+    radial-gradient(circle at calc(100% - 6px) 50%, transparent 2.5px, var(--pr-x-turbo-portal-node) 3px 5px, transparent 5.5px),
+    linear-gradient(var(--pr-x-turbo-portal-node), var(--pr-x-turbo-portal-node)) left center / calc(100% - 11px) 2px no-repeat;
+}
+
+/* Tab bar --------------------------------------------------------------- */
+:where(.tp-tabs) {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--pr-space-3);
+  padding: var(--pr-space-2) var(--pr-space-5); background: var(--pr-x-turbo-portal-frame);
+  border-radius: 0 0 var(--pr-radius-lg) var(--pr-radius-lg);
+  font: 700 var(--pr-size-sm)/1 var(--pr-x-turbo-portal-font-sub); text-transform: uppercase; letter-spacing: .06em;
+}
+:where(.tp-tabs a) { color: var(--pr-x-turbo-portal-on-frame); text-decoration: none; padding: var(--pr-space-3) 0; }
+:where(.tp-tabs a:hover) { text-decoration: underline; }
+:where(.tp-tabs a + a)::before { content: "|"; margin-right: var(--pr-space-3); text-decoration: none; display: inline-block; }
+
+/* Panel ----------------------------------------------------------------- */
+:where(.tp-panel) {
+  position: relative; background: var(--pr-surface); color: var(--pr-ink);
+  border: 4px solid var(--pr-x-turbo-portal-frame);
+  border-radius: var(--pr-radius-lg) var(--pr-radius-md) var(--pr-radius-lg) var(--pr-radius-md);
+  padding: var(--pr-space-5);
+}
+:where(.tp-panel--tab) { margin-top: 28px; border-top-left-radius: 0; }
+:where(.tp-panel__tab) {
+  position: absolute; left: -4px; bottom: 100%; padding: var(--pr-space-1) var(--pr-space-5) 0;
+  background: var(--pr-x-turbo-portal-frame); color: var(--pr-x-turbo-portal-on-frame);
+  border-radius: var(--pr-radius-lg) var(--pr-radius-lg) 0 0;
+  font: var(--pr-weight-display) var(--pr-size-lg)/1.3 var(--pr-font-display);
+}
+
+/* Vertical tab button --------------------------------------------------- */
+:where(.tp-vtab) {
+  writing-mode: vertical-rl; display: inline-grid; place-items: center; min-width: 34px; min-height: 64px;
+  padding: var(--pr-space-3) var(--pr-space-1); border: 0; cursor: pointer; text-decoration: none;
+  background: var(--pr-support); color: var(--pr-on-support);
+  border-radius: 0 var(--pr-radius-lg) var(--pr-radius-lg) 0; box-shadow: var(--pr-shadow-sm);
+  font: var(--pr-weight-display) var(--pr-size-lg)/1 var(--pr-font-display); letter-spacing: .12em; text-transform: uppercase;
+  transition: transform var(--pr-duration) var(--pr-ease);
+}
+:where(.tp-vtab:hover) { transform: translateX(3px); }
+
+/* Select + GO ----------------------------------------------------------- */
+:where(.tp-go) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--pr-space-2); }
+:where(.tp-go select, .tp-field) {
+  min-height: 32px; width: 100%; padding: 0 var(--pr-space-2);
+  font: 16px var(--pr-font-body); color: var(--pr-x-turbo-portal-on-field); background: var(--pr-x-turbo-portal-field);
+  border: 2px solid; border-color: #6b6b6b #e8e8e8 #e8e8e8 #6b6b6b; border-radius: 0;
+}
+:where(.tp-go button, .tp-go-btn) {
+  position: relative; min-height: 32px; min-width: 44px; padding: 0 var(--pr-space-3);
+  font: italic 700 var(--pr-size-body)/1 var(--pr-x-turbo-portal-font-sub); letter-spacing: .04em;
+  color: var(--pr-x-turbo-portal-go); background: transparent; border: 0; cursor: pointer; text-decoration: underline;
+  text-decoration-thickness: 2px; text-underline-offset: 4px;
+}
+:where(.tp-go button:hover, .tp-go-btn:hover) { color: var(--pr-accent); }
+
+/* Dense link list ------------------------------------------------------- */
+:where(.tp-links) { margin: 0; padding: 0 0 0 var(--pr-space-5); list-style: none; display: grid; gap: var(--pr-space-1); font-size: var(--pr-size-sm); line-height: 1.3; }
+:where(.tp-links li)::before { content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 var(--pr-space-2) 0 calc(-1 * var(--pr-space-4)); background: var(--pr-accent); vertical-align: .2em; }
+:where(.tp-links a) { color: var(--pr-ink); }
+:where(.tp-links a:hover) { color: var(--pr-link); }
+
+/* Feature row ----------------------------------------------------------- */
+:where(.tp-feature) { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--pr-space-3); align-items: start; padding-block: var(--pr-space-3); }
+:where(.tp-feature__title) {
+  background: var(--pr-accent); color: var(--pr-on-accent); padding: var(--pr-space-2) var(--pr-space-4) var(--pr-space-3) var(--pr-space-3);
+  border-radius: 0 0 0 calc(var(--pr-radius-lg) * 2); font-size: var(--pr-size-body); line-height: 1.25;
+}
+:where(.tp-feature__title a) { color: inherit; }
+:where(.tp-feature__blurb) { grid-column: 1 / 3; margin: 0; font-size: var(--pr-size-sm); }
+:where(.tp-feature > .tp-vtab) { grid-row: 1 / 3; grid-column: 3; align-self: stretch; }
