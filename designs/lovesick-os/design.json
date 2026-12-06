@@ -1,0 +1,7 @@
+{
+  "id": "lovesick-os",
+  "name": "Lovesick OS",
+  "description": "A cute, slightly unwell late-90s desktop that lives online: lavender ground, milk-pink windows in periwinkle frames with a cyan inner line, indigo pixel type. Dark mode is the same desktop at 3 a.m. under a vaporwave sunset. Optional desktop components live in extras.css.",
+  "tags": ["pixel", "pastel", "retro desktop", "vaporwave"],
+  "modes": "both"
+}

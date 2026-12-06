@@ -1,0 +1,156 @@
+/* ==========================================================================
+   Lovesick OS extras: optional desktop components. Paste after tokens.css
+   and base.css. Everything reads tokens only, and sits in :where() like
+   base.css, so your own rules win.
+
+   .ls-day / .ls-night   force one mood on a region
+   .ls-desktop           pale pixel-dot desktop ground
+   .ls-window            framed window: __bar (title, icon, three boxes),
+                         __body, __status
+   .ls-taskbar           bottom bar: .ls-start, .ls-task (--on), .ls-tray
+   .ls-icon              desktop shortcut: square tile + caption
+   .ls-chat / .ls-bubble chat column; .ls-bubble--me sits right in pink
+   .ls-meter             stat readout: __label, __value, __bar (--value: 0-100)
+   .ls-list              menu list with square bullets; li[aria-current] is picked
+   .ls-sunset            vaporwave backdrop: striped sun over a neon grid
+   ========================================================================== */
+
+:where(.ls-day)   { color-scheme: light; }
+:where(.ls-night) { color-scheme: dark; }
+:where(.ls-day, .ls-night) { color: var(--pr-ink); }
+
+/* Desktop ground -------------------------------------------------------- */
+:where(.ls-desktop) {
+  background:
+    radial-gradient(var(--pr-x-lovesick-os-desktop-dot) 1.5px, transparent 2px) 0 0 / 16px 16px,
+    var(--pr-x-lovesick-os-desktop);
+  color: var(--pr-ink);
+}
+
+/* Window ---------------------------------------------------------------- */
+:where(.ls-window) {
+  background: var(--pr-surface); color: var(--pr-ink);
+  border: 2px solid var(--pr-x-lovesick-os-frame);
+  box-shadow: inset 0 0 0 2px var(--pr-x-lovesick-os-frame-inner), var(--pr-shadow-md);
+  padding: 2px;
+  display: flex; flex-direction: column;
+}
+:where(.ls-window__bar) {
+  display: flex; align-items: center; gap: var(--pr-space-2);
+  min-height: 26px; padding: 2px 4px 2px 6px;
+  background: var(--pr-x-lovesick-os-titlebar); color: var(--pr-x-lovesick-os-on-titlebar);
+  border-bottom: 2px solid var(--pr-x-lovesick-os-frame);
+  font: var(--pr-weight-body) var(--pr-size-sm)/1 var(--pr-font-body);
+}
+:where(.ls-window__bar)::before {
+  content: ""; flex: none; width: 12px; height: 12px;
+  background: var(--pr-x-lovesick-os-icon);
+  box-shadow: inset -2px -2px 0 rgb(0 0 0 / .18);
+}
+:where(.ls-window__title) { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:where(.ls-window__btns) { display: flex; gap: 2px; margin-left: auto; }
+:where(.ls-window__btns > *) {
+  display: grid; place-items: center; width: 18px; height: 18px; padding: 0;
+  background: var(--pr-surface); color: var(--pr-x-lovesick-os-on-titlebar);
+  border: 2px solid var(--pr-x-lovesick-os-frame);
+  font: 12px/1 var(--pr-font-body); cursor: pointer;
+}
+:where(.ls-window__btns > *:hover) { background: var(--pr-support); color: var(--pr-on-support); }
+:where(.ls-window__body) { padding: var(--pr-space-4); flex: 1; }
+:where(.ls-window__status) {
+  display: flex; gap: var(--pr-space-3); align-items: center;
+  padding: 2px var(--pr-space-2); min-height: 18px;
+  border-top: 2px solid var(--pr-surface-2);
+  font-size: var(--pr-size-sm); color: var(--pr-ink-muted);
+}
+
+/* Taskbar --------------------------------------------------------------- */
+:where(.ls-taskbar) {
+  display: flex; align-items: stretch; gap: 4px; padding: 4px;
+  background: var(--pr-x-lovesick-os-titlebar);
+  border-top: 2px solid var(--pr-x-lovesick-os-frame);
+  font: var(--pr-size-sm)/1 var(--pr-font-body); color: var(--pr-x-lovesick-os-on-titlebar);
+  overflow-x: auto;
+}
+:where(.ls-start, .ls-task) {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px;
+  background: var(--pr-surface); color: inherit; font: inherit; text-decoration: none; white-space: nowrap;
+  border: 2px solid var(--pr-x-lovesick-os-frame); cursor: pointer;
+}
+:where(.ls-start) { font-family: var(--pr-font-display); font-weight: var(--pr-weight-display); letter-spacing: .08em; }
+:where(.ls-start)::before { content: "\2665"; color: var(--pr-x-lovesick-os-icon); }
+:where(.ls-task)::before { content: ""; width: 10px; height: 10px; background: var(--pr-x-lovesick-os-icon); }
+:where(.ls-task--on) { background: var(--pr-surface-2); box-shadow: inset 2px 2px 0 rgb(0 0 0 / .08); }
+:where(.ls-tray) {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 8px; padding: 0 10px;
+  border: 2px solid var(--pr-x-lovesick-os-frame); background: var(--pr-surface); white-space: nowrap;
+}
+
+/* Desktop icon ---------------------------------------------------------- */
+:where(.ls-icon) {
+  display: inline-grid; justify-items: center; gap: 4px; width: 76px; padding: 4px;
+  color: var(--pr-ink); text-decoration: none; font-size: var(--pr-size-sm); line-height: 1.2; text-align: center;
+}
+:where(.ls-icon__art) {
+  display: grid; place-items: center; width: 44px; height: 44px; font-size: 24px;
+  background: var(--pr-surface); border: 2px solid var(--pr-x-lovesick-os-frame); box-shadow: var(--pr-shadow-sm);
+}
+:where(.ls-icon:hover) .ls-icon__art, :where(.ls-icon:focus-visible) .ls-icon__art { background: var(--pr-support); }
+
+/* Chat ------------------------------------------------------------------ */
+:where(.ls-chat) { display: grid; gap: var(--pr-space-3); }
+:where(.ls-bubble) {
+  justify-self: start; max-width: 80%; padding: var(--pr-space-2) var(--pr-space-3);
+  background: var(--pr-x-lovesick-os-bubble); color: var(--pr-x-lovesick-os-on-bubble);
+  border-radius: 10px 10px 10px 0; line-height: 1.45;
+}
+:where(.ls-bubble--me) { justify-self: end; background: var(--pr-support); color: var(--pr-on-support); border-radius: 10px 10px 0 10px; }
+
+/* Stat meter ------------------------------------------------------------ */
+:where(.ls-meter) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 2px var(--pr-space-3); }
+:where(.ls-meter__label) { grid-column: 1 / -1; font-size: var(--pr-size-sm); color: var(--pr-ink-muted); }
+:where(.ls-meter__value) { font: var(--pr-weight-display) var(--pr-size-xl)/1 var(--pr-font-display); color: var(--pr-link); font-variant-numeric: tabular-nums; }
+:where(.ls-meter__value small) { font: var(--pr-size-sm) var(--pr-font-body); color: var(--pr-ink-muted); }
+:where(.ls-meter__bar) {
+  height: 14px; margin-bottom: 4px; background: var(--pr-surface-2); border: 2px solid var(--pr-x-lovesick-os-frame);
+  background-image: linear-gradient(90deg, var(--pr-chart-2) calc(var(--value, 50) * 1%), transparent 0);
+}
+
+/* Menu list ------------------------------------------------------------- */
+:where(.ls-list) { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+:where(.ls-list > li) {
+  display: flex; align-items: baseline; gap: var(--pr-space-2);
+  padding: var(--pr-space-1) var(--pr-space-2); color: var(--pr-link);
+}
+:where(.ls-list > li)::before {
+  content: ""; flex: none; width: 10px; height: 10px; background: var(--pr-x-lovesick-os-icon); translate: 0 1px;
+}
+:where(.ls-list > li > a) { color: inherit; text-decoration: none; }
+:where(.ls-list > li:hover) { background: var(--pr-surface-2); }
+:where(.ls-list > li[aria-current]) { background: var(--pr-danger); color: var(--pr-surface); }
+:where(.ls-list > li[aria-current])::before { background: var(--pr-surface); }
+
+/* Sunset backdrop ------------------------------------------------------- */
+:where(.ls-sunset) {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: linear-gradient(var(--pr-x-lovesick-os-night) 0 55%, #3a0f6b 75%, var(--pr-x-lovesick-os-night));
+  color: #fbefff;
+}
+:where(.ls-sunset)::before {
+  content: ""; position: absolute; z-index: -1; left: 50%; top: 12%; width: min(46%, 320px); aspect-ratio: 1; translate: -50% 0;
+  border-radius: 50%;
+  background: linear-gradient(var(--pr-x-lovesick-os-sun-top), var(--pr-x-lovesick-os-sun-bottom));
+  -webkit-mask: linear-gradient(#000 0 50%, transparent 0) 0 0 / 100% 100% no-repeat, repeating-linear-gradient(#000 0 9px, transparent 9px 14px);
+          mask: linear-gradient(#000 0 50%, transparent 0) 0 0 / 100% 100% no-repeat, repeating-linear-gradient(#000 0 9px, transparent 9px 14px);
+  box-shadow: 0 0 60px rgb(255 159 224 / .4);
+}
+:where(.ls-sunset)::after {
+  content: ""; position: absolute; z-index: -1; inset: 58% -30% 0;
+  background:
+    linear-gradient(90deg, var(--pr-x-lovesick-os-grid) 2px, transparent 2px) 50% 0 / 40px 100%,
+    linear-gradient(var(--pr-x-lovesick-os-grid) 2px, transparent 2px) 0 0 / 100% 22px;
+  transform: perspective(260px) rotateX(58deg); transform-origin: top;
+  opacity: .75;
+  -webkit-mask: linear-gradient(transparent, #000 35%);
+          mask: linear-gradient(transparent, #000 35%);
+}
