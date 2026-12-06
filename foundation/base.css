@@ -1,0 +1,116 @@
+/* ==========================================================================
+   Paint Room foundation: base.css
+   Design-agnostic styles that read only --pr-* tokens. Put class="pr" on
+   <body> (or any wrapper) and these apply inside it. Every selector is
+   wrapped in :where(), so it has zero specificity and any rule you write
+   in your artifact wins without !important.
+   ========================================================================== */
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+
+:where(.pr) {
+  background: var(--pr-bg);
+  color: var(--pr-ink);
+  font-family: var(--pr-font-body);
+  font-size: var(--pr-size-body);
+  font-weight: var(--pr-weight-body);
+  line-height: var(--pr-leading-body);
+  -webkit-font-smoothing: antialiased;
+}
+:where(.pr) :where(*, *::before, *::after) { box-sizing: border-box; }
+
+/* Type ------------------------------------------------------------------ */
+:where(.pr) :where(h1, h2, h3, h4) {
+  font-family: var(--pr-font-display);
+  font-weight: var(--pr-weight-display);
+  line-height: var(--pr-leading-tight);
+  letter-spacing: var(--pr-tracking-display);
+  margin: 0 0 var(--pr-space-3);
+  text-wrap: balance;
+}
+:where(.pr) :where(h1) { font-size: var(--pr-size-display); }
+:where(.pr) :where(h2) { font-size: var(--pr-size-xl); }
+:where(.pr) :where(h3) { font-size: var(--pr-size-lg); }
+:where(.pr) :where(h4) { font-size: var(--pr-size-body); }
+:where(.pr) :where(p) { margin: 0 0 var(--pr-space-4); max-width: 68ch; }
+:where(.pr) :where(small, .pr-muted) { color: var(--pr-ink-muted); }
+:where(.pr) :where(small) { font-size: var(--pr-size-sm); }
+:where(.pr) :where(strong, b) { font-weight: var(--pr-weight-strong); }
+:where(.pr) :where(a) { color: var(--pr-link); text-underline-offset: .18em; }
+:where(.pr) :where(a:hover) { text-decoration-thickness: 2px; }
+:where(.pr) :where(mark) { background: var(--pr-support); color: var(--pr-on-support); padding: 0 .15em; border-radius: var(--pr-radius-sm); }
+:where(.pr) :where(hr) { border: 0; border-top: var(--pr-border) solid var(--pr-line); margin: var(--pr-space-5) 0; }
+:where(.pr) :where(code, kbd, pre) { font-family: var(--pr-font-mono); font-size: .9em; }
+:where(.pr) :where(:not(pre) > code) { background: var(--pr-surface-2); padding: .1em .35em; border-radius: var(--pr-radius-sm); overflow-wrap: anywhere; }
+:where(.pr) :where(pre) { background: var(--pr-surface); border: var(--pr-border) solid var(--pr-line); border-radius: var(--pr-radius-md); padding: var(--pr-space-4); overflow-x: auto; }
+
+/* Focus ----------------------------------------------------------------- */
+:where(.pr) :where(:focus-visible) { outline: 2px solid var(--pr-focus); outline-offset: 2px; }
+
+/* Card ------------------------------------------------------------------ */
+:where(.pr) :where(.pr-card) {
+  background: var(--pr-surface);
+  border: var(--pr-border) solid var(--pr-line);
+  border-radius: var(--pr-radius-lg);
+  padding: var(--pr-space-5);
+  box-shadow: var(--pr-shadow-sm);
+}
+:where(.pr) :where(.pr-card--raised) { background: var(--pr-bg); box-shadow: var(--pr-shadow-md); }
+
+/* Buttons --------------------------------------------------------------- */
+:where(.pr) :where(.pr-btn) {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--pr-space-2);
+  min-height: 44px; padding: 0 var(--pr-space-5);
+  font: var(--pr-weight-strong) var(--pr-size-body)/1 var(--pr-font-body);
+  color: var(--pr-on-accent); background: var(--pr-accent);
+  border: var(--pr-border) solid var(--pr-accent); border-radius: var(--pr-radius-md);
+  cursor: pointer; text-decoration: none;
+  transition: transform var(--pr-duration) var(--pr-ease), background var(--pr-duration) var(--pr-ease), box-shadow var(--pr-duration) var(--pr-ease);
+}
+:where(.pr) :where(.pr-btn:hover) { box-shadow: var(--pr-shadow-md); }
+:where(.pr) :where(.pr-btn:active) { transform: translateY(1px); box-shadow: none; }
+:where(.pr) :where(.pr-btn--support) { background: var(--pr-support); border-color: var(--pr-support); color: var(--pr-on-support); }
+:where(.pr) :where(.pr-btn--ghost) { background: transparent; color: var(--pr-ink); border-color: var(--pr-line); }
+:where(.pr) :where(.pr-btn--ghost:hover) { background: var(--pr-surface-2); box-shadow: none; }
+:where(.pr) :where(.pr-btn:disabled) { opacity: .45; cursor: not-allowed; box-shadow: none; transform: none; }
+
+/* Forms ----------------------------------------------------------------- */
+:where(.pr) :where(.pr-field) { display: grid; gap: var(--pr-space-1); }
+:where(.pr) :where(.pr-field > label, .pr-label) { font-size: var(--pr-size-sm); font-weight: var(--pr-weight-strong); }
+:where(.pr) :where(.pr-input, .pr-select) {
+  min-height: 44px; width: 100%; padding: 0 var(--pr-space-3);
+  font: var(--pr-weight-body) 16px var(--pr-font-body); color: var(--pr-ink);
+  background: var(--pr-bg); border: var(--pr-border) solid var(--pr-line); border-radius: var(--pr-radius-md);
+}
+:where(.pr) :where(.pr-input::placeholder) { color: var(--pr-ink-muted); }
+:where(.pr) :where(.pr-input:focus-visible, .pr-select:focus-visible) { outline: 2px solid var(--pr-focus); outline-offset: 0; border-color: var(--pr-focus); }
+:where(.pr) :where(input[type="checkbox"], input[type="radio"], input[type="range"]) { accent-color: var(--pr-accent); }
+
+/* Badges ---------------------------------------------------------------- */
+:where(.pr) :where(.pr-badge) {
+  display: inline-flex; align-items: center; gap: var(--pr-space-1);
+  padding: 2px var(--pr-space-2); border-radius: var(--pr-radius-pill);
+  font-size: var(--pr-size-sm); font-weight: var(--pr-weight-strong); line-height: 1.4; white-space: nowrap;
+  background: var(--pr-surface-2); color: var(--pr-ink);
+}
+:where(.pr) :where(.pr-badge--accent)  { background: var(--pr-accent); color: var(--pr-on-accent); }
+:where(.pr) :where(.pr-badge--support) { background: var(--pr-support); color: var(--pr-on-support); }
+:where(.pr) :where(.pr-badge--success) { background: color-mix(in srgb, var(--pr-success) 16%, transparent); color: var(--pr-success); }
+:where(.pr) :where(.pr-badge--warning) { background: color-mix(in srgb, var(--pr-warning) 16%, transparent); color: var(--pr-warning); }
+:where(.pr) :where(.pr-badge--danger)  { background: color-mix(in srgb, var(--pr-danger) 16%, transparent); color: var(--pr-danger); }
+
+/* Stat ------------------------------------------------------------------ */
+:where(.pr) :where(.pr-stat) { display: grid; gap: 2px; }
+:where(.pr) :where(.pr-stat__label) { font-size: var(--pr-size-sm); color: var(--pr-ink-muted); }
+:where(.pr) :where(.pr-stat__value) { font: var(--pr-weight-display) var(--pr-size-xl)/1.1 var(--pr-font-display); letter-spacing: var(--pr-tracking-display); font-variant-numeric: tabular-nums; }
+
+/* Table ----------------------------------------------------------------- */
+:where(.pr) :where(.pr-table) { width: 100%; border-collapse: collapse; font-size: var(--pr-size-sm); }
+:where(.pr) :where(.pr-table th) { text-align: left; font-weight: var(--pr-weight-strong); color: var(--pr-ink-muted); border-bottom: var(--pr-border) solid var(--pr-line); padding: var(--pr-space-2) var(--pr-space-3); }
+:where(.pr) :where(.pr-table td) { border-bottom: var(--pr-border) solid var(--pr-line); padding: var(--pr-space-2) var(--pr-space-3); }
+:where(.pr) :where(.pr-table .num) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.pr) :where(*) { transition: none !important; animation: none !important; }
+}
