@@ -1,0 +1,112 @@
+@import url("https://fonts.googleapis.com/css2?family=DotGothic16&family=Pixelify+Sans:wght@500;700&display=swap");
+/* ==========================================================================
+   Paint Room design: Lovesick OS
+   A cute, slightly unwell late-90s desktop that lives online. Light is the
+   daytime desktop: pale lavender ground, milk-pink windows framed in
+   periwinkle with a thin cyan inner line, indigo pixel text and square
+   indigo icons. Dark is the same desktop at 3 a.m.: deep violet night,
+   bubblegum pink and pool cyan glowing like a vaporwave sunset.
+
+   Type is all pixel: Pixelify Sans for headings, DotGothic16 for body.
+   Corners are square (windows), badges stay round (stickers), shadows are
+   hard one-colour offsets with no blur.
+
+   Optional desktop components (window with title bar, taskbar + START,
+   chat bubbles, stat meters, desktop icons, sunset backdrop) are in
+   extras.css beside this file. They read only the tokens below.
+   ========================================================================== */
+
+:root,
+[data-design="lovesick-os"] {
+  color-scheme: light dark;
+
+  /* DotGothic16 sets very narrow word spaces in Latin text, so words run
+     together. Open them up (and the letters a touch) for the whole design. */
+  word-spacing: 0.2em;
+  letter-spacing: 0.02em;
+
+  /* Colour: grounds and ink */
+  --pr-bg:          light-dark(#f6ebfd, #170a33);
+  --pr-surface:     light-dark(#fffaff, #241149);
+  --pr-surface-2:   light-dark(#ebdcfb, #351a63);
+  --pr-ink:         light-dark(#2b1c7c, #fbefff);
+  --pr-ink-muted:   light-dark(#5c49b0, #cdb8f2);
+  --pr-line:        light-dark(#9a8af0, #7c68ee);
+
+  /* Colour: brand */
+  --pr-accent:      light-dark(#4a30d4, #ff8cd9);
+  --pr-on-accent:   light-dark(#ffffff, #1b0b3a);
+  --pr-link:        light-dark(#4a30d4, #ffa3e3);
+  --pr-support:     light-dark(#ff9fd9, #76e6f1);
+  --pr-on-support:  light-dark(#2b1c7c, #170a33);
+  --pr-focus:       light-dark(#e0369e, #76e6f1);
+
+  /* Colour: status */
+  --pr-success:     light-dark(#0f7552, #6ef0b2);
+  --pr-warning:     light-dark(#975000, #ffc66e);
+  --pr-danger:      light-dark(#c8204a, #ff8aa5);
+
+  /* Colour: charts, in the order series should use them */
+  --pr-chart-1:     light-dark(#4a30d4, #ff8cd9);
+  --pr-chart-2:     light-dark(#ff5cbf, #76e6f1);
+  --pr-chart-3:     light-dark(#2aa3d8, #b59cff);
+  --pr-chart-4:     light-dark(#9b6bff, #ffd36b);
+  --pr-chart-5:     light-dark(#e8545a, #ff8aa5);
+
+  /* Type */
+  --pr-font-display: "Pixelify Sans", "DotGothic16", ui-monospace, monospace;
+  --pr-font-body:    "DotGothic16", "MS Gothic", ui-monospace, monospace;
+  --pr-font-mono:    "DotGothic16", ui-monospace, "Courier New", monospace;
+  --pr-weight-display: 700;
+  --pr-weight-body:    400;
+  --pr-weight-strong:  700;
+  --pr-size-sm:      14px;
+  --pr-size-body:    16px;
+  --pr-size-lg:      20px;
+  --pr-size-xl:      28px;
+  --pr-size-display: clamp(34px, 5.5vw, 56px);
+  --pr-leading-tight: 1.1;
+  --pr-leading-body:  1.6;
+  --pr-tracking-display: 0.04em;
+
+  /* Space (the starter's 4px scale) */
+  --pr-space-1: 4px;
+  --pr-space-2: 8px;
+  --pr-space-3: 12px;
+  --pr-space-4: 16px;
+  --pr-space-5: 24px;
+  --pr-space-6: 32px;
+  --pr-space-7: 48px;
+  --pr-space-8: 64px;
+
+  /* Shape: square windows, round stickers */
+  --pr-radius-sm:   0px;
+  --pr-radius-md:   0px;
+  --pr-radius-lg:   2px;
+  --pr-radius-pill: 999px;
+  --pr-border:      2px;
+
+  /* Depth: flat offsets in periwinkle, no blur */
+  --pr-shadow-sm: 2px 2px 0 light-dark(rgb(74 48 212 / .22), rgb(0 0 0 / .5));
+  --pr-shadow-md: 4px 4px 0 light-dark(rgb(74 48 212 / .25), rgb(5 0 20 / .6));
+  --pr-shadow-lg: 8px 8px 0 light-dark(rgb(74 48 212 / .22), rgb(5 0 20 / .6));
+
+  /* Motion: a little bouncy */
+  --pr-ease:     cubic-bezier(.34, 1.4, .64, 1);
+  --pr-duration: 140ms;
+
+  /* Extras: Lovesick OS only (used by extras.css) */
+  --pr-x-lovesick-os-frame:       light-dark(#8b7af0, #8b7af0);
+  --pr-x-lovesick-os-frame-inner: light-dark(#4fd2e6, #5fe3f0);
+  --pr-x-lovesick-os-titlebar:    light-dark(#e6d6fb, #3d1f74);
+  --pr-x-lovesick-os-on-titlebar: light-dark(#2b1c7c, #fbefff);
+  --pr-x-lovesick-os-icon:        light-dark(#4a30d4, #ff8cd9);
+  --pr-x-lovesick-os-desktop:     light-dark(#f2e3fc, #1f0d45);
+  --pr-x-lovesick-os-desktop-dot: light-dark(#e3cdfa, #2c1559);
+  --pr-x-lovesick-os-bubble:      light-dark(#bfe7fb, #2b3f86);
+  --pr-x-lovesick-os-on-bubble:   light-dark(#2b1c7c, #ffffff);
+  --pr-x-lovesick-os-sun-top:     #ff9fe0;
+  --pr-x-lovesick-os-sun-bottom:  #70e4f2;
+  --pr-x-lovesick-os-night:       #170a33;
+  --pr-x-lovesick-os-grid:        #c04cff;
+}

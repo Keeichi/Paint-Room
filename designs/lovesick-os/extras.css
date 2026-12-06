@@ -1,0 +1,295 @@
+/* ==========================================================================
+   Lovesick OS extras: optional desktop components. Paste after tokens.css
+   and base.css. Everything reads tokens only, and sits in :where() like
+   base.css, so your own rules win.
+
+   .ls-day / .ls-night   force one mood on a region
+   .ls-desktop           pale pixel-dot desktop ground
+   .ls-window            framed window: __bar (title, icon, __btns holding
+                         .ls-min / .ls-max / .ls-close buttons),
+                         __body, __status
+   .ls-taskbar           bottom bar: .ls-start, .ls-task (--on), .ls-tray
+   .ls-icon              desktop shortcut: square tile + caption
+   .ls-pix               animated pixel-art icon: --diary --mail --star --note
+                         --pencil --heart --moon --cloud --sparkle (--still to stop)
+   .ls-chat / .ls-bubble chat column; .ls-bubble--me sits right in pink
+   .ls-meter             stat readout: __label, __value, __bar (--value: 0-100)
+   .ls-list              menu list with square bullets; li[aria-current] is picked
+   .ls-sunset            vaporwave backdrop: striped sun over a neon grid
+   .ls-float             decorative drifting element (pixel icons on a backdrop)
+
+   Motion is built in: windows pop open in turn and lift on hover, buttons
+   hop, icons grow under the pointer, meters fill up, chat bubbles pop in,
+   the desktop dots and sunset grid scroll. All of it stops for visitors who
+   ask their system for reduced motion (base.css handles that).
+   ========================================================================== */
+
+:where(.ls-day)   { color-scheme: light; }
+:where(.ls-night) { color-scheme: dark; }
+:where(.ls-day, .ls-night) { color: var(--pr-ink); }
+
+/* Desktop ground -------------------------------------------------------- */
+:where(.ls-desktop) {
+  background:
+    radial-gradient(var(--pr-x-lovesick-os-desktop-dot) 1.5px, transparent 2px) 0 0 / 16px 16px,
+    var(--pr-x-lovesick-os-desktop);
+  color: var(--pr-ink);
+}
+
+/* Window ---------------------------------------------------------------- */
+:where(.ls-window) {
+  background: var(--pr-surface); color: var(--pr-ink);
+  border: 2px solid var(--pr-x-lovesick-os-frame);
+  box-shadow: inset 0 0 0 4px var(--pr-x-lovesick-os-frame-inner), var(--pr-shadow-md);
+  padding: 4px;
+  display: flex; flex-direction: column;
+}
+:where(.ls-window__bar) {
+  display: flex; align-items: center; gap: var(--pr-space-2);
+  min-height: 26px; padding: 2px 4px 2px 6px;
+  background: var(--pr-x-lovesick-os-titlebar); color: var(--pr-x-lovesick-os-on-titlebar);
+  border-bottom: 2px solid var(--pr-x-lovesick-os-frame);
+  box-shadow: 0 4px 0 var(--pr-x-lovesick-os-frame-inner);
+  margin-bottom: 4px;
+  font: var(--pr-weight-body) var(--pr-size-sm)/1 var(--pr-font-body);
+}
+:where(.ls-window__bar)::before {
+  content: ""; flex: none; width: 12px; height: 12px;
+  background: var(--pr-x-lovesick-os-icon);
+  box-shadow: inset -2px -2px 0 rgb(0 0 0 / .18);
+}
+:where(.ls-window__title) { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:where(.ls-window__btns) { display: flex; gap: 2px; margin-left: auto; }
+:where(.ls-window__btns > *) {
+  position: relative; display: grid; place-items: center; width: 18px; height: 18px; padding: 0;
+  background: var(--pr-surface); color: var(--pr-x-lovesick-os-on-titlebar);
+  border: 2px solid var(--pr-x-lovesick-os-frame);
+  font: 12px/1 var(--pr-font-body); cursor: pointer;
+}
+:where(.ls-window__btns > *:hover) { background: var(--pr-support); color: var(--pr-on-support); }
+/* Drawn glyphs: font characters like _ and x sit low in pixel fonts, so the
+   min / max / close buttons draw their own centred marks and hide the text. */
+:where(.ls-min, .ls-max, .ls-close) { font-size: 0; }
+:where(.ls-min, .ls-max, .ls-close)::before {
+  content: ""; position: absolute; inset: 0; margin: auto; width: 8px; height: 8px;
+}
+:where(.ls-min)::before { height: 2px; background: currentColor; }
+:where(.ls-max)::before { box-shadow: inset 0 0 0 1px currentColor, inset 0 2px 0 currentColor; }
+:where(.ls-close)::before {
+  background:
+    linear-gradient(45deg, transparent calc(50% - 1px), currentColor 0 calc(50% + 1px), transparent 0),
+    linear-gradient(-45deg, transparent calc(50% - 1px), currentColor 0 calc(50% + 1px), transparent 0);
+}
+:where(.ls-window__body) { padding: var(--pr-space-4); flex: 1; }
+:where(.ls-window__status) {
+  display: flex; flex-wrap: wrap; gap: var(--pr-space-2) var(--pr-space-5); align-items: center;
+  padding: 2px var(--pr-space-2); min-height: 18px;
+  border-top: 2px solid var(--pr-surface-2);
+  font-size: var(--pr-size-sm); color: var(--pr-ink-muted);
+}
+
+/* Taskbar --------------------------------------------------------------- */
+:where(.ls-taskbar) {
+  display: flex; align-items: stretch; gap: 4px; padding: 4px;
+  background: var(--pr-x-lovesick-os-titlebar);
+  border-top: 2px solid var(--pr-x-lovesick-os-frame);
+  box-shadow: inset 0 4px 0 var(--pr-x-lovesick-os-frame-inner);
+  padding-top: 8px;
+  font: var(--pr-size-sm)/1 var(--pr-font-body); color: var(--pr-x-lovesick-os-on-titlebar);
+  overflow-x: auto;
+}
+:where(.ls-start, .ls-task) {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px;
+  background: var(--pr-surface); color: inherit; font: inherit; text-decoration: none; white-space: nowrap;
+  border: 2px solid var(--pr-x-lovesick-os-frame); cursor: pointer;
+}
+:where(.ls-start) { font-family: var(--pr-font-display); font-weight: var(--pr-weight-display); letter-spacing: .08em; }
+:where(.ls-start)::before { content: "\2665"; color: var(--pr-x-lovesick-os-icon); }
+:where(.ls-task)::before { content: ""; width: 10px; height: 10px; background: var(--pr-x-lovesick-os-icon); }
+:where(.ls-task--on) { background: var(--pr-surface-2); box-shadow: inset 2px 2px 0 rgb(0 0 0 / .08); }
+:where(.ls-tray) {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 8px; padding: 0 10px;
+  border: 2px solid var(--pr-x-lovesick-os-frame); background: var(--pr-surface); white-space: nowrap;
+}
+
+/* Desktop icon ---------------------------------------------------------- */
+:where(.ls-icon) {
+  display: inline-grid; justify-items: center; gap: 4px; width: 76px; padding: 4px;
+  color: var(--pr-ink); text-decoration: none; font-size: var(--pr-size-sm); line-height: 1.2; text-align: center;
+}
+:where(.ls-icon__art) {
+  display: grid; place-items: center; width: 44px; height: 44px; font-size: 24px;
+  background: var(--pr-surface); border: 2px solid var(--pr-x-lovesick-os-frame); box-shadow: var(--pr-shadow-sm);
+}
+:where(.ls-icon:hover) .ls-icon__art, :where(.ls-icon:focus-visible) .ls-icon__art { background: var(--pr-support); }
+
+/* Pixel icons ----------------------------------------------------------- */
+/* Original 16x16 pixel art, drawn as inline SVG so nothing loads from
+   outside. Use them wherever an icon fits:
+     <i class="ls-pix ls-pix--star" aria-hidden="true"></i>
+   Icons: diary mail star note pencil heart moon cloud sparkle.
+   Each one loops its own choppy, GIF-like animation (frames jump, no
+   easing). Add .ls-pix--still to stop one. Sizes in multiples of 16px
+   stay crisp: set width and height, e.g. 48px. */
+:where(.ls-pix) {
+  display: inline-block; width: 32px; height: 32px; vertical-align: middle;
+  background: center / contain no-repeat; image-rendering: pixelated;
+  animation: var(--pr-x-lovesick-os-pix-anim, ls-pix-hop) var(--pr-x-lovesick-os-pix-speed, .8s) steps(1, end) infinite;
+}
+:where(.ls-pix--still) { animation: none; }
+:where(.ls-pix--diary) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='2' y='1' width='11' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='3' y='2' width='1' height='1' fill='%239b6bff'/%3E%3Crect x='4' y='2' width='9' height='1' fill='%23ff7ac8'/%3E%3Crect x='13' y='2' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='3' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='3' y='3' width='1' height='1' fill='%239b6bff'/%3E%3Crect x='4' y='3' width='9' height='1' fill='%23ff7ac8'/%3E%3Crect x='13' y='3' width='2' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='4' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='3' y='4' width='1' height='1' fill='%239b6bff'/%3E%3Crect x='4' y='4' width='2' height='1' fill='%23ff7ac8'/%3E%3Crect x='6' y='4' width='2' height='1' fill='%23ff3f8e'/%3E%3Crect x='8' y='4' width='1' height='1' fill='%23ff7ac8'/%3E%3Crect x='9' y='4' width='2' height='1' fill='%23ff3f8e'/%3E%3Crect x='11' y='4' width='2' height='1' fill='%23ff7ac8'/%3E%3Crect x='13' y='4' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='14' y='4' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='4' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='5' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='3' y='5' width='1' height='1' fill='%239b6bff'/%3E%3Crect x='4' y='5' width='1' height='1' fill='%23ff7ac8'/%3E%3Crect x='5' y='5' width='7' height='1' fill='%23ff3f8e'/%3E%3Crect x='12' y='5' width='1' height='1' fill='%23ff7ac8'/%3E%3Crect x='13' y='5' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='14' y='5' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='5' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='6' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='3' y='6' width='1' height='1' fill='%239b6bff'/%3E%3Crect x='4' y='6' width='1' height='1' fill='%23ff7ac8'/%3E%3Crect x='5' y='6' width='2' height='1' fill='%23ff3f8e'/%3E%3Crect x='7' y='6' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='8' y='6' width='4' height='1' fill='%23ff3f8e'/%3E%3Crect x='12' y='6' width='1' height='1' fill='%23ff7ac8'/%3E%3Crect x='13' y='6' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='14' y='6' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='6' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='7' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='3' y='7' width='1' height='1' fill='%239b6bff'/%3E%3Crect x='4' y='7' width='1' height='1' fill='%23ff7ac8'/%3E%3Crect x='5' y='7' width='7' height='1' fill='%23ff3f8e'/%3E%3Crect x='12' y='7' width='1' height='1' fill='%23ff7ac8'/%3E%3Crect x='13' y='7' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='14' y='7' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='7' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='8' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='3' y='8' width='1' height='1' fill='%239b6bff'/%3E%3Crect x='4' y='8' width='2' height='1' fill='%23ff7ac8'/%3E%3Crect x='6' y='8' width='5' height='1' fill='%23ff3f8e'/%3E%3Crect x='11' y='8' width='2' height='1' fill='%23ff7ac8'/%3E%3Crect x='13' y='8' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='14' y='8' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='8' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='9' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='3' y='9' width='1' height='1' fill='%239b6bff'/%3E%3Crect x='4' y='9' width='3' height='1' fill='%23ff7ac8'/%3E%3Crect x='7' y='9' width='3' height='1' fill='%23ff3f8e'/%3E%3Crect x='10' y='9' width='3' height='1' fill='%23ff7ac8'/%3E%3Crect x='13' y='9' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='14' y='9' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='9' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='10' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='3' y='10' width='1' height='1' fill='%239b6bff'/%3E%3Crect x='4' y='10' width='4' height='1' fill='%23ff7ac8'/%3E%3Crect x='8' y='10' width='1' height='1' fill='%23ff3f8e'/%3E%3Crect x='9' y='10' width='4' height='1' fill='%23ff7ac8'/%3E%3Crect x='13' y='10' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='14' y='10' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='10' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='11' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='3' y='11' width='1' height='1' fill='%239b6bff'/%3E%3Crect x='4' y='11' width='9' height='1' fill='%23ff7ac8'/%3E%3Crect x='13' y='11' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='14' y='11' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='11' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='12' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='3' y='12' width='1' height='1' fill='%239b6bff'/%3E%3Crect x='4' y='12' width='9' height='1' fill='%23ff7ac8'/%3E%3Crect x='13' y='12' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='14' y='12' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='12' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='13' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='3' y='13' width='1' height='1' fill='%239b6bff'/%3E%3Crect x='4' y='13' width='9' height='1' fill='%23ff7ac8'/%3E%3Crect x='13' y='13' width='2' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='14' width='12' height='1' fill='%232b1c7c'/%3E%3C/svg%3E"); }
+:where(.ls-pix--mail) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='0' y='3' width='16' height='1' fill='%232b1c7c'/%3E%3Crect x='0' y='4' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='4' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='2' y='4' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='3' y='4' width='10' height='1' fill='%23b8f3f8'/%3E%3Crect x='13' y='4' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='14' y='4' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='4' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='0' y='5' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='5' width='2' height='1' fill='%23ffffff'/%3E%3Crect x='3' y='5' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='4' y='5' width='8' height='1' fill='%23b8f3f8'/%3E%3Crect x='12' y='5' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='13' y='5' width='2' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='5' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='0' y='6' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='6' width='3' height='1' fill='%23ffffff'/%3E%3Crect x='4' y='6' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='5' y='6' width='6' height='1' fill='%23b8f3f8'/%3E%3Crect x='11' y='6' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='12' y='6' width='3' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='6' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='0' y='7' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='7' width='4' height='1' fill='%23ffffff'/%3E%3Crect x='5' y='7' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='6' y='7' width='4' height='1' fill='%23b8f3f8'/%3E%3Crect x='10' y='7' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='11' y='7' width='4' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='7' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='0' y='8' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='8' width='5' height='1' fill='%23ffffff'/%3E%3Crect x='6' y='8' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='7' y='8' width='2' height='1' fill='%23ff7ac8'/%3E%3Crect x='9' y='8' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='10' y='8' width='5' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='8' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='0' y='9' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='9' width='5' height='1' fill='%23ffffff'/%3E%3Crect x='6' y='9' width='4' height='1' fill='%23ff7ac8'/%3E%3Crect x='10' y='9' width='5' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='9' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='0' y='10' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='10' width='6' height='1' fill='%23ffffff'/%3E%3Crect x='7' y='10' width='2' height='1' fill='%23ff7ac8'/%3E%3Crect x='9' y='10' width='6' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='10' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='0' y='11' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='11' width='14' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='11' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='0' y='12' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='12' width='14' height='1' fill='%234fd2e6'/%3E%3Crect x='15' y='12' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='0' y='13' width='16' height='1' fill='%232b1c7c'/%3E%3C/svg%3E"); }
+:where(.ls-pix--star) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='7' y='0' width='2' height='1' fill='%232b1c7c'/%3E%3Crect x='6' y='1' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='7' y='1' width='2' height='1' fill='%23ffd84a'/%3E%3Crect x='9' y='1' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='6' y='2' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='7' y='2' width='2' height='1' fill='%23ffd84a'/%3E%3Crect x='9' y='2' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='5' y='3' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='6' y='3' width='1' height='1' fill='%23ffd84a'/%3E%3Crect x='7' y='3' width='1' height='1' fill='%23fff3b0'/%3E%3Crect x='8' y='3' width='2' height='1' fill='%23ffd84a'/%3E%3Crect x='10' y='3' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='0' y='4' width='6' height='1' fill='%232b1c7c'/%3E%3Crect x='6' y='4' width='1' height='1' fill='%23ffd84a'/%3E%3Crect x='7' y='4' width='1' height='1' fill='%23fff3b0'/%3E%3Crect x='8' y='4' width='2' height='1' fill='%23ffd84a'/%3E%3Crect x='10' y='4' width='6' height='1' fill='%232b1c7c'/%3E%3Crect x='0' y='5' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='5' width='5' height='1' fill='%23ffd84a'/%3E%3Crect x='6' y='5' width='1' height='1' fill='%23fff3b0'/%3E%3Crect x='7' y='5' width='8' height='1' fill='%23ffd84a'/%3E%3Crect x='15' y='5' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='6' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='6' width='12' height='1' fill='%23ffd84a'/%3E%3Crect x='14' y='6' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='7' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='3' y='7' width='2' height='1' fill='%23ffd84a'/%3E%3Crect x='5' y='7' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='6' y='7' width='4' height='1' fill='%23ffd84a'/%3E%3Crect x='10' y='7' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='11' y='7' width='2' height='1' fill='%23ffd84a'/%3E%3Crect x='13' y='7' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='3' y='8' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='4' y='8' width='8' height='1' fill='%23ffd84a'/%3E%3Crect x='12' y='8' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='3' y='9' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='4' y='9' width='1' height='1' fill='%23ffd84a'/%3E%3Crect x='5' y='9' width='1' height='1' fill='%23ff7ac8'/%3E%3Crect x='6' y='9' width='1' height='1' fill='%23ffd84a'/%3E%3Crect x='7' y='9' width='2' height='1' fill='%232b1c7c'/%3E%3Crect x='9' y='9' width='1' height='1' fill='%23ffd84a'/%3E%3Crect x='10' y='9' width='1' height='1' fill='%23ff7ac8'/%3E%3Crect x='11' y='9' width='1' height='1' fill='%23ffd84a'/%3E%3Crect x='12' y='9' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='10' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='3' y='10' width='10' height='1' fill='%23ffd84a'/%3E%3Crect x='13' y='10' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='11' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='3' y='11' width='4' height='1' fill='%23ffd84a'/%3E%3Crect x='7' y='11' width='2' height='1' fill='%232b1c7c'/%3E%3Crect x='9' y='11' width='4' height='1' fill='%23ffd84a'/%3E%3Crect x='13' y='11' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='12' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='12' width='4' height='1' fill='%23ffd84a'/%3E%3Crect x='6' y='12' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='9' y='12' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='10' y='12' width='4' height='1' fill='%23ffd84a'/%3E%3Crect x='14' y='12' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='13' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='13' width='3' height='1' fill='%23ffd84a'/%3E%3Crect x='5' y='13' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='10' y='13' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='11' y='13' width='3' height='1' fill='%23ffd84a'/%3E%3Crect x='14' y='13' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='0' y='14' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='14' width='2' height='1' fill='%23ffd84a'/%3E%3Crect x='3' y='14' width='2' height='1' fill='%232b1c7c'/%3E%3Crect x='11' y='14' width='2' height='1' fill='%232b1c7c'/%3E%3Crect x='13' y='14' width='2' height='1' fill='%23ffd84a'/%3E%3Crect x='15' y='14' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='0' y='15' width='3' height='1' fill='%232b1c7c'/%3E%3Crect x='13' y='15' width='3' height='1' fill='%232b1c7c'/%3E%3C/svg%3E"); }
+:where(.ls-pix--note) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='2' y='0' width='1' height='1' fill='%23ff7ac8'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%23ff7ac8'/%3E%3Crect x='2' y='1' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='3' y='1' width='1' height='1' fill='%23ff7ac8'/%3E%3Crect x='5' y='1' width='10' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%23ff7ac8'/%3E%3Crect x='5' y='2' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='6' y='2' width='8' height='1' fill='%239b6bff'/%3E%3Crect x='14' y='2' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='5' y='3' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='6' y='3' width='1' height='1' fill='%239b6bff'/%3E%3Crect x='7' y='3' width='6' height='1' fill='%232b1c7c'/%3E%3Crect x='13' y='3' width='1' height='1' fill='%239b6bff'/%3E%3Crect x='14' y='3' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='5' y='4' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='6' y='4' width='1' height='1' fill='%239b6bff'/%3E%3Crect x='7' y='4' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='12' y='4' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='13' y='4' width='1' height='1' fill='%239b6bff'/%3E%3Crect x='14' y='4' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='5' y='5' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='6' y='5' width='1' height='1' fill='%239b6bff'/%3E%3Crect x='7' y='5' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='12' y='5' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='13' y='5' width='1' height='1' fill='%239b6bff'/%3E%3Crect x='14' y='5' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='5' y='6' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='6' y='6' width='1' height='1' fill='%239b6bff'/%3E%3Crect x='7' y='6' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='12' y='6' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='13' y='6' width='1' height='1' fill='%239b6bff'/%3E%3Crect x='14' y='6' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='5' y='7' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='6' y='7' width='1' height='1' fill='%239b6bff'/%3E%3Crect x='7' y='7' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='12' y='7' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='13' y='7' width='1' height='1' fill='%239b6bff'/%3E%3Crect x='14' y='7' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='5' y='8' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='6' y='8' width='1' height='1' fill='%239b6bff'/%3E%3Crect x='7' y='8' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='12' y='8' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='13' y='8' width='1' height='1' fill='%239b6bff'/%3E%3Crect x='14' y='8' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='9' width='4' height='1' fill='%232b1c7c'/%3E%3Crect x='6' y='9' width='1' height='1' fill='%239b6bff'/%3E%3Crect x='7' y='9' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='9' y='9' width='4' height='1' fill='%232b1c7c'/%3E%3Crect x='13' y='9' width='1' height='1' fill='%239b6bff'/%3E%3Crect x='14' y='9' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='10' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='10' width='5' height='1' fill='%239b6bff'/%3E%3Crect x='7' y='10' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='9' y='10' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='10' y='10' width='5' height='1' fill='%239b6bff'/%3E%3Crect x='15' y='10' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='0' y='11' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='11' width='1' height='1' fill='%239b6bff'/%3E%3Crect x='2' y='11' width='1' height='1' fill='%23d9c8ff'/%3E%3Crect x='3' y='11' width='4' height='1' fill='%239b6bff'/%3E%3Crect x='7' y='11' width='2' height='1' fill='%232b1c7c'/%3E%3Crect x='9' y='11' width='1' height='1' fill='%239b6bff'/%3E%3Crect x='10' y='11' width='1' height='1' fill='%23d9c8ff'/%3E%3Crect x='11' y='11' width='4' height='1' fill='%239b6bff'/%3E%3Crect x='15' y='11' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='0' y='12' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='12' width='6' height='1' fill='%239b6bff'/%3E%3Crect x='7' y='12' width='2' height='1' fill='%232b1c7c'/%3E%3Crect x='9' y='12' width='6' height='1' fill='%239b6bff'/%3E%3Crect x='15' y='12' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='13' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='13' width='4' height='1' fill='%239b6bff'/%3E%3Crect x='6' y='13' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='9' y='13' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='10' y='13' width='4' height='1' fill='%239b6bff'/%3E%3Crect x='14' y='13' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='14' width='4' height='1' fill='%232b1c7c'/%3E%3Crect x='10' y='14' width='4' height='1' fill='%232b1c7c'/%3E%3C/svg%3E"); }
+:where(.ls-pix--pencil) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='11' y='0' width='3' height='1' fill='%232b1c7c'/%3E%3Crect x='10' y='1' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='11' y='1' width='3' height='1' fill='%23ff7ac8'/%3E%3Crect x='14' y='1' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='9' y='2' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='10' y='2' width='5' height='1' fill='%23ff7ac8'/%3E%3Crect x='15' y='2' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='8' y='3' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='9' y='3' width='1' height='1' fill='%234fd2e6'/%3E%3Crect x='10' y='3' width='4' height='1' fill='%23ff7ac8'/%3E%3Crect x='14' y='3' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='7' y='4' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='8' y='4' width='1' height='1' fill='%23ffd84a'/%3E%3Crect x='9' y='4' width='2' height='1' fill='%234fd2e6'/%3E%3Crect x='11' y='4' width='2' height='1' fill='%23ff7ac8'/%3E%3Crect x='13' y='4' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='6' y='5' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='7' y='5' width='3' height='1' fill='%23ffd84a'/%3E%3Crect x='10' y='5' width='2' height='1' fill='%234fd2e6'/%3E%3Crect x='12' y='5' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='5' y='6' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='6' y='6' width='5' height='1' fill='%23ffd84a'/%3E%3Crect x='11' y='6' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='4' y='7' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='5' y='7' width='5' height='1' fill='%23ffd84a'/%3E%3Crect x='10' y='7' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='3' y='8' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='4' y='8' width='1' height='1' fill='%23fff3b0'/%3E%3Crect x='5' y='8' width='4' height='1' fill='%23ffd84a'/%3E%3Crect x='9' y='8' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='9' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='3' y='9' width='1' height='1' fill='%23ffe0b8'/%3E%3Crect x='4' y='9' width='1' height='1' fill='%23fff3b0'/%3E%3Crect x='5' y='9' width='3' height='1' fill='%23ffd84a'/%3E%3Crect x='8' y='9' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='10' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='3' y='10' width='2' height='1' fill='%23ffe0b8'/%3E%3Crect x='5' y='10' width='1' height='1' fill='%23fff3b0'/%3E%3Crect x='6' y='10' width='1' height='1' fill='%23ffd84a'/%3E%3Crect x='7' y='10' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='11' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='11' width='4' height='1' fill='%23ffe0b8'/%3E%3Crect x='6' y='11' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='12' width='2' height='1' fill='%232b1c7c'/%3E%3Crect x='3' y='12' width='2' height='1' fill='%23ffe0b8'/%3E%3Crect x='5' y='12' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='0' y='13' width='5' height='1' fill='%232b1c7c'/%3E%3C/svg%3E"); }
+:where(.ls-pix--heart) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='2' y='1' width='4' height='1' fill='%232b1c7c'/%3E%3Crect x='10' y='1' width='4' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='2' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='2' width='4' height='1' fill='%23ff7ac8'/%3E%3Crect x='6' y='2' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='9' y='2' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='10' y='2' width='4' height='1' fill='%23ff7ac8'/%3E%3Crect x='14' y='2' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='0' y='3' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='3' width='1' height='1' fill='%23ff7ac8'/%3E%3Crect x='2' y='3' width='2' height='1' fill='%23ffffff'/%3E%3Crect x='4' y='3' width='3' height='1' fill='%23ff7ac8'/%3E%3Crect x='7' y='3' width='2' height='1' fill='%232b1c7c'/%3E%3Crect x='9' y='3' width='6' height='1' fill='%23ff7ac8'/%3E%3Crect x='15' y='3' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='0' y='4' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='4' width='1' height='1' fill='%23ff7ac8'/%3E%3Crect x='2' y='4' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='3' y='4' width='12' height='1' fill='%23ff7ac8'/%3E%3Crect x='15' y='4' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='0' y='5' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='5' width='14' height='1' fill='%23ff7ac8'/%3E%3Crect x='15' y='5' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='0' y='6' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='6' width='12' height='1' fill='%23ff7ac8'/%3E%3Crect x='13' y='6' width='1' height='1' fill='%23ff3f8e'/%3E%3Crect x='14' y='6' width='1' height='1' fill='%23ff7ac8'/%3E%3Crect x='15' y='6' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='7' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='7' width='10' height='1' fill='%23ff7ac8'/%3E%3Crect x='12' y='7' width='1' height='1' fill='%23ff3f8e'/%3E%3Crect x='13' y='7' width='1' height='1' fill='%23ff7ac8'/%3E%3Crect x='14' y='7' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='8' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='3' y='8' width='8' height='1' fill='%23ff7ac8'/%3E%3Crect x='11' y='8' width='1' height='1' fill='%23ff3f8e'/%3E%3Crect x='12' y='8' width='1' height='1' fill='%23ff7ac8'/%3E%3Crect x='13' y='8' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='3' y='9' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='4' y='9' width='8' height='1' fill='%23ff7ac8'/%3E%3Crect x='12' y='9' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='4' y='10' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='5' y='10' width='6' height='1' fill='%23ff7ac8'/%3E%3Crect x='11' y='10' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='5' y='11' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='6' y='11' width='4' height='1' fill='%23ff7ac8'/%3E%3Crect x='10' y='11' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='6' y='12' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='7' y='12' width='2' height='1' fill='%23ff7ac8'/%3E%3Crect x='9' y='12' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='7' y='13' width='2' height='1' fill='%232b1c7c'/%3E%3C/svg%3E"); }
+:where(.ls-pix--moon) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='5' y='1' width='4' height='1' fill='%232b1c7c'/%3E%3Crect x='3' y='2' width='2' height='1' fill='%232b1c7c'/%3E%3Crect x='5' y='2' width='3' height='1' fill='%23ffd84a'/%3E%3Crect x='8' y='2' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='3' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='3' y='3' width='4' height='1' fill='%23ffd84a'/%3E%3Crect x='7' y='3' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='4' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='4' width='2' height='1' fill='%23ffd84a'/%3E%3Crect x='4' y='4' width='1' height='1' fill='%23fff3b0'/%3E%3Crect x='5' y='4' width='1' height='1' fill='%23ffd84a'/%3E%3Crect x='6' y='4' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='12' y='4' width='1' height='1' fill='%23ff7ac8'/%3E%3Crect x='1' y='5' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='5' width='1' height='1' fill='%23ffd84a'/%3E%3Crect x='3' y='5' width='1' height='1' fill='%23fff3b0'/%3E%3Crect x='4' y='5' width='1' height='1' fill='%23ffd84a'/%3E%3Crect x='5' y='5' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='11' y='5' width='1' height='1' fill='%23ff7ac8'/%3E%3Crect x='12' y='5' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='13' y='5' width='1' height='1' fill='%23ff7ac8'/%3E%3Crect x='0' y='6' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='6' width='2' height='1' fill='%23ffd84a'/%3E%3Crect x='3' y='6' width='1' height='1' fill='%23fff3b0'/%3E%3Crect x='4' y='6' width='1' height='1' fill='%23ffd84a'/%3E%3Crect x='5' y='6' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='12' y='6' width='1' height='1' fill='%23ff7ac8'/%3E%3Crect x='0' y='7' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='7' width='4' height='1' fill='%23ffd84a'/%3E%3Crect x='5' y='7' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='0' y='8' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='8' width='4' height='1' fill='%23ffd84a'/%3E%3Crect x='5' y='8' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='0' y='9' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='9' width='5' height='1' fill='%23ffd84a'/%3E%3Crect x='6' y='9' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='0' y='10' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='10' width='6' height='1' fill='%23ffd84a'/%3E%3Crect x='7' y='10' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='11' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='11' width='7' height='1' fill='%23ffd84a'/%3E%3Crect x='9' y='11' width='4' height='1' fill='%232b1c7c'/%3E%3Crect x='13' y='11' width='1' height='1' fill='%23ffd84a'/%3E%3Crect x='14' y='11' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='12' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='12' width='11' height='1' fill='%23ffd84a'/%3E%3Crect x='13' y='12' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='13' width='2' height='1' fill='%232b1c7c'/%3E%3Crect x='4' y='13' width='8' height='1' fill='%23ffd84a'/%3E%3Crect x='12' y='13' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='4' y='14' width='8' height='1' fill='%232b1c7c'/%3E%3C/svg%3E"); }
+:where(.ls-pix--cloud) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='6' y='3' width='4' height='1' fill='%232b1c7c'/%3E%3Crect x='5' y='4' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='6' y='4' width='4' height='1' fill='%23ffffff'/%3E%3Crect x='10' y='4' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='5' width='3' height='1' fill='%232b1c7c'/%3E%3Crect x='5' y='5' width='6' height='1' fill='%23ffffff'/%3E%3Crect x='11' y='5' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='6' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='6' width='10' height='1' fill='%23ffffff'/%3E%3Crect x='12' y='6' width='2' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='7' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='7' width='12' height='1' fill='%23ffffff'/%3E%3Crect x='14' y='7' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='0' y='8' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='8' width='14' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='8' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='0' y='9' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='9' width='13' height='1' fill='%23ffffff'/%3E%3Crect x='14' y='9' width='1' height='1' fill='%23d9c8ff'/%3E%3Crect x='15' y='9' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='0' y='10' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='10' width='1' height='1' fill='%23d9c8ff'/%3E%3Crect x='2' y='10' width='11' height='1' fill='%23ffffff'/%3E%3Crect x='13' y='10' width='2' height='1' fill='%23d9c8ff'/%3E%3Crect x='15' y='10' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='11' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='11' width='12' height='1' fill='%23d9c8ff'/%3E%3Crect x='14' y='11' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='12' width='12' height='1' fill='%232b1c7c'/%3E%3Crect x='3' y='13' width='1' height='1' fill='%234fd2e6'/%3E%3Crect x='7' y='13' width='1' height='1' fill='%234fd2e6'/%3E%3Crect x='11' y='13' width='1' height='1' fill='%234fd2e6'/%3E%3Crect x='2' y='14' width='1' height='1' fill='%234fd2e6'/%3E%3Crect x='6' y='14' width='1' height='1' fill='%234fd2e6'/%3E%3Crect x='10' y='14' width='1' height='1' fill='%234fd2e6'/%3E%3C/svg%3E"); }
+:where(.ls-pix--sparkle) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='7' y='0' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='6' y='1' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='7' y='1' width='1' height='1' fill='%234fd2e6'/%3E%3Crect x='8' y='1' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='6' y='2' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='7' y='2' width='1' height='1' fill='%234fd2e6'/%3E%3Crect x='8' y='2' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='5' y='3' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='6' y='3' width='1' height='1' fill='%234fd2e6'/%3E%3Crect x='7' y='3' width='1' height='1' fill='%23b8f3f8'/%3E%3Crect x='8' y='3' width='1' height='1' fill='%234fd2e6'/%3E%3Crect x='9' y='3' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='4' width='3' height='1' fill='%232b1c7c'/%3E%3Crect x='5' y='4' width='1' height='1' fill='%234fd2e6'/%3E%3Crect x='6' y='4' width='1' height='1' fill='%23b8f3f8'/%3E%3Crect x='7' y='4' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='8' y='4' width='1' height='1' fill='%23b8f3f8'/%3E%3Crect x='9' y='4' width='1' height='1' fill='%234fd2e6'/%3E%3Crect x='10' y='4' width='3' height='1' fill='%232b1c7c'/%3E%3Crect x='1' y='5' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='5' width='2' height='1' fill='%234fd2e6'/%3E%3Crect x='4' y='5' width='1' height='1' fill='%23b8f3f8'/%3E%3Crect x='5' y='5' width='5' height='1' fill='%23ffffff'/%3E%3Crect x='10' y='5' width='1' height='1' fill='%23b8f3f8'/%3E%3Crect x='11' y='5' width='2' height='1' fill='%234fd2e6'/%3E%3Crect x='13' y='5' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='2' y='6' width='3' height='1' fill='%232b1c7c'/%3E%3Crect x='5' y='6' width='1' height='1' fill='%234fd2e6'/%3E%3Crect x='6' y='6' width='1' height='1' fill='%23b8f3f8'/%3E%3Crect x='7' y='6' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='8' y='6' width='1' height='1' fill='%23b8f3f8'/%3E%3Crect x='9' y='6' width='1' height='1' fill='%234fd2e6'/%3E%3Crect x='10' y='6' width='3' height='1' fill='%232b1c7c'/%3E%3Crect x='5' y='7' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='6' y='7' width='1' height='1' fill='%234fd2e6'/%3E%3Crect x='7' y='7' width='1' height='1' fill='%23b8f3f8'/%3E%3Crect x='8' y='7' width='1' height='1' fill='%234fd2e6'/%3E%3Crect x='9' y='7' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='6' y='8' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='7' y='8' width='1' height='1' fill='%234fd2e6'/%3E%3Crect x='8' y='8' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='6' y='9' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='7' y='9' width='1' height='1' fill='%234fd2e6'/%3E%3Crect x='8' y='9' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='13' y='9' width='1' height='1' fill='%23ff7ac8'/%3E%3Crect x='7' y='10' width='1' height='1' fill='%232b1c7c'/%3E%3Crect x='12' y='10' width='1' height='1' fill='%23ff7ac8'/%3E%3Crect x='13' y='10' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='14' y='10' width='1' height='1' fill='%23ff7ac8'/%3E%3Crect x='13' y='11' width='1' height='1' fill='%23ff7ac8'/%3E%3Crect x='2' y='12' width='1' height='1' fill='%23ff7ac8'/%3E%3Crect x='1' y='13' width='1' height='1' fill='%23ff7ac8'/%3E%3Crect x='2' y='13' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='3' y='13' width='1' height='1' fill='%23ff7ac8'/%3E%3Crect x='2' y='14' width='1' height='1' fill='%23ff7ac8'/%3E%3C/svg%3E"); }
+
+/* Motion per icon: name and loop length */
+:where(.ls-pix--diary)   { --pr-x-lovesick-os-pix-anim: ls-pix-hop;     --pr-x-lovesick-os-pix-speed: .8s; }
+:where(.ls-pix--mail)    { --pr-x-lovesick-os-pix-anim: ls-pix-wiggle;  --pr-x-lovesick-os-pix-speed: .6s; }
+:where(.ls-pix--star)    { --pr-x-lovesick-os-pix-anim: ls-pix-twinkle; --pr-x-lovesick-os-pix-speed: 1.2s; }
+:where(.ls-pix--note)    { --pr-x-lovesick-os-pix-anim: ls-pix-bop;     --pr-x-lovesick-os-pix-speed: .7s; }
+:where(.ls-pix--pencil)  { --pr-x-lovesick-os-pix-anim: ls-pix-scribble; --pr-x-lovesick-os-pix-speed: .6s; }
+:where(.ls-pix--heart)   { --pr-x-lovesick-os-pix-anim: ls-pix-beat;    --pr-x-lovesick-os-pix-speed: .5s; }
+:where(.ls-pix--moon)    { --pr-x-lovesick-os-pix-anim: ls-pix-rock;    --pr-x-lovesick-os-pix-speed: 1.4s; }
+:where(.ls-pix--cloud)   { --pr-x-lovesick-os-pix-anim: ls-pix-drift;   --pr-x-lovesick-os-pix-speed: 1.2s; }
+:where(.ls-pix--sparkle) { --pr-x-lovesick-os-pix-anim: ls-pix-twinkle; --pr-x-lovesick-os-pix-speed: .9s; }
+
+@keyframes ls-pix-hop      { 0% { translate: 0 0; } 50% { translate: 0 -4px; } }
+@keyframes ls-pix-wiggle   { 0% { rotate: -8deg; } 50% { rotate: 8deg; } }
+@keyframes ls-pix-twinkle  { 0% { scale: 1; rotate: 0deg; } 25% { scale: 1.125; } 50% { scale: 1; rotate: 12deg; } 75% { rotate: -12deg; } }
+@keyframes ls-pix-bop      { 0% { translate: 0 0; rotate: -6deg; } 50% { translate: 0 -2px; rotate: 6deg; } }
+@keyframes ls-pix-scribble { 0% { translate: 0 0; } 25% { translate: 2px -2px; } 50% { translate: 0 0; } 75% { translate: -2px 2px; } }
+@keyframes ls-pix-beat     { 0% { scale: 1; } 50% { scale: 1.19; } }
+@keyframes ls-pix-rock     { 0% { rotate: -10deg; } 50% { rotate: 10deg; } }
+@keyframes ls-pix-drift    { 0% { translate: -2px 0; } 50% { translate: 2px 0; } }
+
+/* Chat ------------------------------------------------------------------ */
+:where(.ls-chat) { display: grid; gap: var(--pr-space-3); }
+:where(.ls-bubble) {
+  justify-self: start; max-width: 80%; padding: var(--pr-space-2) var(--pr-space-3);
+  background: var(--pr-x-lovesick-os-bubble); color: var(--pr-x-lovesick-os-on-bubble);
+  border-radius: 10px 10px 10px 0; line-height: 1.45;
+}
+:where(.ls-bubble--me) { justify-self: end; background: var(--pr-support); color: var(--pr-on-support); border-radius: 10px 10px 0 10px; }
+
+/* Stat meter ------------------------------------------------------------ */
+:where(.ls-meter) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 2px var(--pr-space-3); }
+:where(.ls-meter__label) { grid-column: 1 / -1; font-size: var(--pr-size-sm); color: var(--pr-ink-muted); }
+:where(.ls-meter__value) { font: var(--pr-weight-display) var(--pr-size-xl)/1 var(--pr-font-display); color: var(--pr-link); font-variant-numeric: tabular-nums; }
+:where(.ls-meter__value small) { font: var(--pr-size-sm) var(--pr-font-body); color: var(--pr-ink-muted); }
+:where(.ls-meter__bar) {
+  height: 14px; margin-bottom: 4px; background: var(--pr-surface-2); border: 2px solid var(--pr-x-lovesick-os-frame);
+  background-image: linear-gradient(90deg, var(--pr-chart-2) calc(var(--pr-x-lovesick-os-fill) * 1%), transparent 0);
+  --pr-x-lovesick-os-fill: var(--value, 50);
+}
+
+/* Menu list ------------------------------------------------------------- */
+:where(.ls-list) { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+:where(.ls-list > li) {
+  display: flex; align-items: baseline; gap: var(--pr-space-2);
+  padding: var(--pr-space-1) var(--pr-space-2); color: var(--pr-link);
+}
+:where(.ls-list > li)::before {
+  content: ""; flex: none; width: 10px; height: 10px; background: var(--pr-x-lovesick-os-icon); translate: 0 1px;
+}
+:where(.ls-list > li > a) { color: inherit; text-decoration: none; }
+:where(.ls-list > li:hover) { background: var(--pr-surface-2); }
+:where(.ls-list > li[aria-current]) { background: var(--pr-danger); color: var(--pr-surface); }
+:where(.ls-list > li[aria-current])::before { background: var(--pr-surface); }
+
+/* Sunset backdrop ------------------------------------------------------- */
+:where(.ls-sunset) {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: linear-gradient(var(--pr-x-lovesick-os-night) 0 55%, #3a0f6b 75%, var(--pr-x-lovesick-os-night));
+  color: #fbefff;
+}
+:where(.ls-sunset)::before {
+  content: ""; position: absolute; z-index: -1; left: 50%; top: 12%; width: min(46%, 320px); aspect-ratio: 1; translate: -50% 0;
+  border-radius: 50%;
+  background: linear-gradient(var(--pr-x-lovesick-os-sun-top), var(--pr-x-lovesick-os-sun-bottom));
+  -webkit-mask: linear-gradient(#000 0 50%, transparent 0) 0 0 / 100% 100% no-repeat, repeating-linear-gradient(#000 0 9px, transparent 9px 14px);
+          mask: linear-gradient(#000 0 50%, transparent 0) 0 0 / 100% 100% no-repeat, repeating-linear-gradient(#000 0 9px, transparent 9px 14px);
+  box-shadow: 0 0 60px rgb(255 159 224 / .4);
+}
+:where(.ls-sunset)::after {
+  content: ""; position: absolute; z-index: -1; inset: 58% -30% 0;
+  background:
+    linear-gradient(90deg, var(--pr-x-lovesick-os-grid) 2px, transparent 2px) 50% 0 / 40px 100%,
+    linear-gradient(var(--pr-x-lovesick-os-grid) 2px, transparent 2px) 0 0 / 100% 22px;
+  transform: perspective(260px) rotateX(58deg); transform-origin: top;
+  opacity: .75;
+  -webkit-mask: linear-gradient(transparent, #000 35%);
+          mask: linear-gradient(transparent, #000 35%);
+}
+
+/* Motion ---------------------------------------------------------------- */
+@property --pr-x-lovesick-os-fill { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+/* Pixel icons grow under the pointer (on top of their own loop). */
+:where(.ls-pix) { transition: transform 180ms var(--pr-ease); }
+:where(.ls-pix:hover, .ls-icon:hover .ls-pix, .ls-icon:focus-visible .ls-pix,
+       a:hover > .ls-pix, button:hover > .ls-pix) { transform: scale(1.35); }
+:where(.ls-icon__art) { transition: transform var(--pr-duration) var(--pr-ease); }
+:where(.ls-icon:hover) .ls-icon__art { transform: translateY(-3px); }
+
+/* Windows pop open one after another, then lift when hovered. */
+:where(.ls-window) {
+  animation: ls-pop 420ms var(--pr-ease) backwards;
+  transition: transform var(--pr-duration) var(--pr-ease), box-shadow var(--pr-duration) var(--pr-ease);
+}
+:where(.ls-window:nth-child(2)) { animation-delay: 90ms; }
+:where(.ls-window:nth-child(3)) { animation-delay: 180ms; }
+:where(.ls-window:nth-child(4)) { animation-delay: 270ms; }
+:where(.ls-window:nth-child(n+5)) { animation-delay: 360ms; }
+:where(.ls-window:hover) {
+  transform: translate(-2px, -2px);
+  box-shadow: inset 0 0 0 4px var(--pr-x-lovesick-os-frame-inner), var(--pr-shadow-lg);
+}
+/* A soft shine runs across each title bar every few seconds. */
+:where(.ls-window__bar) {
+  background-image: linear-gradient(100deg, transparent 40%, rgb(255 255 255 / .55) 50%, transparent 60%);
+  background-size: 300% 100%; background-repeat: no-repeat;
+  animation: ls-shine 4.5s linear infinite;
+}
+:where(.ls-window__bar)::before { animation: ls-blink 1.6s steps(1, end) infinite; }
+
+/* Buttons and tabs hop; badges jiggle. */
+:where(.pr-btn, .ls-start, .ls-task, .ls-window__btns > *) { transition: transform var(--pr-duration) var(--pr-ease), box-shadow var(--pr-duration) var(--pr-ease), background var(--pr-duration); }
+:where(.pr-btn:hover, .ls-start:hover, .ls-task:hover) { transform: translateY(-3px); box-shadow: var(--pr-shadow-md); }
+:where(.pr-btn:active, .ls-start:active, .ls-task:active) { transform: translateY(1px); box-shadow: none; }
+:where(.ls-window__btns > *:hover) { transform: scale(1.15); }
+:where(.ls-start:hover)::before { display: inline-block; animation: ls-pix-beat .5s steps(1, end) infinite; }
+:where(.pr-badge:hover) { animation: ls-pix-wiggle .4s steps(1, end) infinite; }
+:where(.pr-card) { transition: transform var(--pr-duration) var(--pr-ease); }
+:where(.pr-card:hover) { transform: translateY(-3px); }
+:where(.ls-list > li) { transition: translate var(--pr-duration) var(--pr-ease); }
+:where(.ls-list > li:hover) { translate: 4px 0; }
+
+/* Meters fill up, chat bubbles pop in. */
+:where(.ls-meter__bar) { animation: ls-fill 1.1s var(--pr-ease) 300ms backwards; }
+:where(.ls-bubble) { animation: ls-pop 360ms var(--pr-ease) backwards; }
+:where(.ls-bubble:nth-child(2)) { animation-delay: 500ms; }
+:where(.ls-bubble:nth-child(3)) { animation-delay: 1000ms; }
+:where(.ls-bubble:nth-child(4)) { animation-delay: 1500ms; }
+:where(.ls-bubble:nth-child(n+5)) { animation-delay: 2000ms; }
+
+/* Backdrops keep moving. */
+:where(.ls-desktop) { animation: ls-dots 6s linear infinite; }
+:where(.ls-sunset)::before { animation: ls-glow 3s ease-in-out infinite alternate; }
+:where(.ls-sunset)::after { animation: ls-grid 1.4s linear infinite; }
+:where(.ls-float) { display: inline-block; animation: ls-float 5s ease-in-out infinite alternate; }
+:where(.ls-float:nth-of-type(2n)) { animation-duration: 6.5s; animation-delay: -2s; }
+:where(.ls-float:nth-of-type(3n)) { animation-duration: 4.2s; animation-delay: -1s; }
+
+@keyframes ls-pop   { from { opacity: 0; transform: translateY(12px) scale(.94); } }
+@keyframes ls-shine { 0% { background-position: 150% 0; } 30%, 100% { background-position: -50% 0; } }
+@keyframes ls-blink { 0% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes ls-fill  { from { --pr-x-lovesick-os-fill: 0; } }
+@keyframes ls-dots  { to { background-position: 16px 16px, 0 0; } }
+@keyframes ls-glow  { to { filter: brightness(1.18) saturate(1.25); scale: 1.04; } }
+@keyframes ls-grid  { to { background-position: 50% 0, 0 22px; } }
+@keyframes ls-float { 0% { translate: 0 0; } 100% { translate: 6px -18px; } }

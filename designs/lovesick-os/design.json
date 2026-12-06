@@ -1,0 +1,14 @@
+{
+  "id": "lovesick-os",
+  "name": "Lovesick OS",
+  "description": "A cute, slightly unwell late-90s desktop that lives online: lavender ground, milk-pink windows in periwinkle frames with a cyan inner line, indigo pixel type. Dark mode is the same desktop at 3 a.m. under a vaporwave sunset. Optional desktop components and animated pixel icons live in extras.css.",
+  "tags": [
+    "pixel",
+    "pastel",
+    "retro desktop",
+    "vaporwave"
+  ],
+  "modes": "both",
+  "extras": "extras.css",
+  "guidance": "Always include extras.css. Use the animated pixel icons (<i class=\"ls-pix ls-pix--NAME\" aria-hidden=\"true\"></i>, names: diary mail star note pencil heart moon cloud sparkle) wherever an icon could fit: headings, nav, buttons, list items, stats, empty states. Keep them moving (don't add ls-pix--still). If no icon matches, pick the closest in mood (heart, star or sparkle). Put content in .ls-window panels and use .ls-taskbar, .ls-icon, .ls-bubble and .ls-meter where they fit. Make the page feel alive: extras.css already animates windows, buttons, meters, chat and backdrops, and grows icons on hover, so keep those classes and don't override their transform or animation. Add a few decorative drifting pixel icons with .ls-float (for example in a header or on an .ls-sunset backdrop), and prefer layouts that show motion (meters, chat, desktop windows)."
+}
