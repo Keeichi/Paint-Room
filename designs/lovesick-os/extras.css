@@ -5,7 +5,8 @@
 
    .ls-day / .ls-night   force one mood on a region
    .ls-desktop           pale pixel-dot desktop ground
-   .ls-window            framed window: __bar (title, icon, three boxes),
+   .ls-window            framed window: __bar (title, icon, __btns holding
+                         .ls-min / .ls-max / .ls-close buttons),
                          __body, __status
    .ls-taskbar           bottom bar: .ls-start, .ls-task (--on), .ls-tray
    .ls-icon              desktop shortcut: square tile + caption
@@ -50,12 +51,25 @@
 :where(.ls-window__title) { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 :where(.ls-window__btns) { display: flex; gap: 2px; margin-left: auto; }
 :where(.ls-window__btns > *) {
-  display: grid; place-items: center; width: 18px; height: 18px; padding: 0;
+  position: relative; display: grid; place-items: center; width: 18px; height: 18px; padding: 0;
   background: var(--pr-surface); color: var(--pr-x-lovesick-os-on-titlebar);
   border: 2px solid var(--pr-x-lovesick-os-frame);
   font: 12px/1 var(--pr-font-body); cursor: pointer;
 }
 :where(.ls-window__btns > *:hover) { background: var(--pr-support); color: var(--pr-on-support); }
+/* Drawn glyphs: font characters like _ and x sit low in pixel fonts, so the
+   min / max / close buttons draw their own centred marks and hide the text. */
+:where(.ls-min, .ls-max, .ls-close) { font-size: 0; }
+:where(.ls-min, .ls-max, .ls-close)::before {
+  content: ""; position: absolute; inset: 0; margin: auto; width: 8px; height: 8px;
+}
+:where(.ls-min)::before { height: 2px; background: currentColor; }
+:where(.ls-max)::before { box-shadow: inset 0 0 0 1px currentColor, inset 0 2px 0 currentColor; }
+:where(.ls-close)::before {
+  background:
+    linear-gradient(45deg, transparent calc(50% - 1px), currentColor 0 calc(50% + 1px), transparent 0),
+    linear-gradient(-45deg, transparent calc(50% - 1px), currentColor 0 calc(50% + 1px), transparent 0);
+}
 :where(.ls-window__body) { padding: var(--pr-space-4); flex: 1; }
 :where(.ls-window__status) {
   display: flex; flex-wrap: wrap; gap: var(--pr-space-2) var(--pr-space-5); align-items: center;
