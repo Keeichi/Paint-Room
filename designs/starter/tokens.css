@@ -1,0 +1,87 @@
+/* ==========================================================================
+   Paint Room design: Starter
+   Copy this folder to designs/<your-id>/, change the id in the selector
+   below and in design.json, then change the values. Keep every token name:
+   the full list is the contract in foundation/TOKENS.md.
+
+   Colours use light-dark(light, dark). A design that has only one mood
+   (say, a neon night) can give the same value twice, or set
+   color-scheme to just "dark" below.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap");
+
+:root,
+[data-design="starter"] {
+  color-scheme: light dark;
+
+  /* Colour: grounds and ink */
+  --pr-bg:          light-dark(#ffffff, #121212);
+  --pr-surface:     light-dark(#f4f4f1, #1c1c1b);
+  --pr-surface-2:   light-dark(#e4e4df, #282826);
+  --pr-ink:         light-dark(#141414, #f2f2ee);
+  --pr-ink-muted:   light-dark(#5c5c57, #a6a69f);
+  --pr-line:        light-dark(#d6d6d0, #36362f);
+
+  /* Colour: brand */
+  --pr-accent:      light-dark(#2747ff, #8090ff);
+  --pr-on-accent:   light-dark(#ffffff, #0b0b14);
+  --pr-link:        light-dark(#1f3be0, #a3aeff);
+  --pr-support:     light-dark(#ffe14d, #ffe14d);
+  --pr-on-support:  light-dark(#141414, #141414);
+  --pr-focus:       light-dark(#2747ff, #a3aeff);
+
+  /* Colour: status */
+  --pr-success:     light-dark(#0f7b4a, #4cc98b);
+  --pr-warning:     light-dark(#a35c00, #f2a93b);
+  --pr-danger:      light-dark(#c8102e, #ff6b7d);
+
+  /* Colour: charts, in the order series should use them */
+  --pr-chart-1:     light-dark(#2747ff, #8090ff);
+  --pr-chart-2:     light-dark(#e8a700, #ffd84a);
+  --pr-chart-3:     light-dark(#0f9d8a, #45d3bf);
+  --pr-chart-4:     light-dark(#d9480f, #ff8a5c);
+  --pr-chart-5:     light-dark(#7a7a72, #9c9c94);
+
+  /* Type */
+  --pr-font-display: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --pr-font-body:    "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --pr-font-mono:    "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --pr-weight-display: 800;
+  --pr-weight-body:    400;
+  --pr-weight-strong:  700;
+  --pr-size-sm:      13px;
+  --pr-size-body:    16px;
+  --pr-size-lg:      20px;
+  --pr-size-xl:      28px;
+  --pr-size-display: clamp(32px, 5vw, 52px);
+  --pr-leading-tight: 1.05;
+  --pr-leading-body:  1.55;
+  --pr-tracking-display: -0.025em;
+
+  /* Space (a 4px-based scale) */
+  --pr-space-1: 4px;
+  --pr-space-2: 8px;
+  --pr-space-3: 12px;
+  --pr-space-4: 16px;
+  --pr-space-5: 24px;
+  --pr-space-6: 32px;
+  --pr-space-7: 48px;
+  --pr-space-8: 64px;
+
+  /* Shape */
+  --pr-radius-sm:   4px;
+  --pr-radius-md:   8px;
+  --pr-radius-lg:   14px;
+  --pr-radius-pill: 999px;
+  --pr-border:      1px;
+
+  /* Depth */
+  --pr-shadow-sm: 0 1px 2px light-dark(rgb(20 20 20 / .08), rgb(0 0 0 / .5));
+  --pr-shadow-md: 0 2px 4px light-dark(rgb(20 20 20 / .06), rgb(0 0 0 / .4)), 0 8px 20px light-dark(rgb(20 20 20 / .08), rgb(0 0 0 / .45));
+  --pr-shadow-lg: 0 4px 8px light-dark(rgb(20 20 20 / .06), rgb(0 0 0 / .4)), 0 20px 48px light-dark(rgb(20 20 20 / .12), rgb(0 0 0 / .55));
+
+  /* Motion */
+  --pr-ease:     cubic-bezier(.2, .7, .2, 1);
+  --pr-duration: 160ms;
+}

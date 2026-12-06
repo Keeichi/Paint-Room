@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paint Room Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="foundation/base.css">
+<style>
+/* VOICE  everyday tool: a browsable rack of designs, quiet chrome so each design is the colour
+   IDEA   the paint store: a chip fan on the wall, then one specimen card per colourway
+   PICTURE a fan of paint chips drawn from every design's tokens, pinned on a vermilion wall
+   COLOUR wall vermilion #e2401f, ink #141414 on white / #f1efe9 on #151514, colour comes from designs
+   TYPE   Archivo 800 display + Archivo text, retail chip lettering
+   LAYOUT wall band: title + how-to left, fan right; stack below 760px. Then a specimen per design: chip strip | light | dark */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#151514);--ink:light-dark(#141414,#f1efe9);--mute:light-dark(#5f5d57,#a9a69d);--line:light-dark(#e3e1da,#2d2c29);--panel:light-dark(#f6f5f1,#1d1d1b);--wall:#e2401f;--wall-ink:#fff8f2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.wall{background:var(--wall);color:var(--wall-ink)}
+.wall .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+h1{font:800 clamp(40px,6vw,64px)/1.02 Archivo,sans-serif;letter-spacing:-.03em;margin:0 0 16px}
+.lede{font-size:17px;max-width:34em;margin:0 0 20px}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:16px}
+.steps li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:baseline}
+.steps b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--wall-ink);color:var(--wall);font-size:13px}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.rack{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.rack a{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px 6px 6px;border-radius:8px;background:rgb(255 255 255/.14);color:var(--wall-ink);text-decoration:none;font-weight:700}
+.rack a:hover{background:rgb(255 255 255/.24)}
+.rack i{display:flex;height:32px;border-radius:4px;overflow:hidden}
+.rack i span{width:10px}
+.spec{border-bottom:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:end;justify-content:space-between;margin-bottom:24px}
+.head h2{font:800 clamp(30px,4vw,44px)/1.05 Archivo,sans-serif;letter-spacing:-.025em;margin:0 0 6px}
+.head p{margin:0;color:var(--mute);max-width:44em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{font-size:13px;padding:2px 10px;border:1px solid var(--line);border-radius:99px;white-space:nowrap}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts button{min-height:44px;padding:0 18px;font:700 15px Archivo,sans-serif;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.acts button.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.acts button:focus-visible{outline:3px solid var(--wall);outline-offset:2px}
+.grid{display:grid;grid-template-columns:230px minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.chip{background:#fff;color:#141414;border-radius:10px;box-shadow:0 1px 2px rgb(0 0 0/.12),0 10px 24px rgb(0 0 0/.08);overflow:hidden;display:flex;flex-direction:column}
+.chip div{display:flex;align-items:end;justify-content:space-between;gap:8px;flex:1;min-height:40px;padding:6px 10px;font-size:13px;line-height:1.2}
+.chip code{font:500 13px Archivo,sans-serif;white-space:nowrap}
+.chip footer{padding:10px;font-size:13px;font-weight:700;border-top:1px solid #e3e1da}
+.pv{border-radius:14px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.pv>.cap{font-size:13px;font-weight:700;padding:8px 14px;background:var(--panel);color:var(--mute);border-bottom:1px solid var(--line)}
+.pv>.pr{padding:22px;flex:1;display:grid;gap:18px;align-content:start}
+[data-design].light{color-scheme:light}[data-design].dark{color-scheme:dark}
+.pv h3{margin:0}
+.pv p{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.bars{display:grid;gap:6px;margin-top:12px}
+.bars div{display:grid;grid-template-columns:4.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:13px}
+.bars s{display:block;height:12px;border-radius:3px;text-decoration:none}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.note{color:var(--mute);font-size:14px}
+.empty{padding:40px 0;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.foot .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.foot h2{font:800 24px/1.1 Archivo,sans-serif;margin:0 0 10px}
+.foot ol{margin:0;padding-left:20px}
+.foot code{font-size:14px;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+@media(max-width:1060px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.chip{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.chip div{flex:1 1 140px;min-height:64px}.chip footer{flex-basis:100%}}
+@media(max-width:760px){.wall .in,.foot .in{grid-template-columns:minmax(0,1fr)}.fig{min-height:280px}.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.fan g.c{transition:transform .5s cubic-bezier(.2,.7,.2,1)}}
+</style>
+</head>
+<body>
+<header class="band wall">
+  <div class="in">
+    <div>
+      <h1>Paint Room</h1>
+      <p class="lede">Design tokens for Claude artifacts. Every design speaks the same <code>--pr-*</code> variables, so you can swap one for another without touching the page.</p>
+      <ol class="steps">
+        <li><b>1</b><span>Pick a design below.</span></li>
+        <li><b>2</b><span>Press <strong>Copy CSS</strong> and paste it at the top of your page's <code>&lt;style&gt;</code>.</span></li>
+        <li><b>3</b><span>Add <code>class="pr"</code> to <code>&lt;body&gt;</code>.</span></li>
+      </ol>
+      <nav class="rack" id="rack" aria-label="Designs"></nav>
+    </div>
+    <div class="fig" aria-hidden="true"><svg id="fan" class="fan"></svg></div>
+  </div>
+</header>
+
+<main id="specs"><p class="band in empty" id="status">Mixing paint…</p></main>
+
+<footer class="band foot">
+  <div class="in">
+    <div>
+      <h2>Add a design</h2>
+      <ol>
+        <li>Copy <code>designs/starter/</code> to <code>designs/&lt;id&gt;/</code>.</li>
+        <li>Change the id in <code>tokens.css</code> and <code>design.json</code>, then the values.</li>
+        <li>Add the id to <code>designs/index.json</code> and republish this gallery.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>The contract</h2>
+      <p class="note" style="margin:0">Colour, type, space, shape, depth and motion tokens, all prefixed <code>--pr-</code>. Components in <code>foundation/base.css</code> read only those, so a new design restyles them for free. Full list in <code>foundation/TOKENS.md</code> in the Paint-Room repo.</p>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SWATCHES = ['bg','surface','surface-2','ink','ink-muted','line','accent','on-accent','link','support','success','warning','danger','chart-1','chart-2','chart-3','chart-4','chart-5'];
+const FAN = ['accent','support','chart-2','chart-3','chart-4','ink','surface-2','link'];
+const texts = {};
+let baseText = '';
+
+const toast = msg => { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 1600); };
+
+const sample = d => `
+  <div class="row" style="justify-content:space-between">
+    <span class="pr-badge pr-badge--accent">${esc(d.name)}</span>
+    <span class="pr-badge pr-badge--success">On track</span>
+  </div>
+  <div>
+    <h3 style="font-size:var(--pr-size-xl)">Quarterly reading list</h3>
+    <p>Twelve books, four genres, and a <mark>highlighted</mark> pick. Read <a href="#${esc(d.id)}">the notes</a> or skim the figures.</p>
+  </div>
+  <div class="row">
+    <button class="pr-btn" type="button">Save list</button>
+    <button class="pr-btn pr-btn--support" type="button">Highlight</button>
+    <button class="pr-btn pr-btn--ghost" type="button">Cancel</button>
+  </div>
+  <div class="pr-field">
+    <label>Title</label>
+    <input class="pr-input" placeholder="The Left Hand of Darkness">
+  </div>
+  <div class="pr-card">
+    <div class="two">
+      <div class="pr-stat"><span class="pr-stat__label">Pages read</span><span class="pr-stat__value">2,418</span></div>
+      <div class="pr-stat"><span class="pr-stat__label">Finished</span><span class="pr-stat__value">7 of 12</span></div>
+    </div>
+    <div class="bars">${[['Fiction',82,1],['Essays',54,2],['Science',38,3],['Poetry',21,4]].map(([l,v,c]) => `<div><span>${l}</span><s style="width:${v}%;background:var(--pr-chart-${c})"></s><em>${v}%</em></div>`).join('')}</div>
+  </div>
+  <div class="row">
+    <span class="pr-badge">Draft</span>
+    <span class="pr-badge pr-badge--support">New</span>
+    <span class="pr-badge pr-badge--warning">Due soon</span>
+    <span class="pr-badge pr-badge--danger">Overdue</span>
+  </div>
+  <table class="pr-table"><thead><tr><th>Book</th><th class="num">Pages</th></tr></thead>
+  <tbody><tr><td>Piranesi</td><td class="num">272</td></tr><tr><td>Braiding Sweetgrass</td><td class="num">408</td></tr></tbody></table>
+  <small>Sample content. Code: <code>var(--pr-accent)</code></small>`;
+
+const hex = rgb => { const m = rgb.match(/[\d.]+/g); if (!m) return rgb; const h = m.slice(0,3).map(n => (+n).toString(16).padStart(2,'0')).join(''); return '#' + h + (m[3] !== undefined && +m[3] < 1 ? Math.round(+m[3]*255).toString(16).padStart(2,'0') : ''); };
+const resolve = (el, tok) => { const p = document.createElement('i'); p.style.color = `var(--pr-${tok})`; el.appendChild(p); const v = getComputedStyle(p).color; p.remove(); return v; };
+const lum = rgb => { const [r,g,b] = (rgb.match(/[\d.]+/g) || [0,0,0]).map(Number); return (0.299*r + 0.587*g + 0.114*b) / 255; };
+
+const render = designs => {
+  const main = document.getElementById('specs');
+  main.innerHTML = designs.map(d => `
+    <section class="band spec" id="${esc(d.id)}">
+      <div class="in">
+        <div class="head">
+          <div><h2>${esc(d.name)}</h2><p>${esc(d.description)}</p>
+            <div class="tags">${(d.tags || []).map(t => `<span>${esc(t)}</span>`).join('')}</div></div>
+          <div class="acts"><button type="button" data-copy="all" data-id="${esc(d.id)}">Copy CSS</button><button type="button" class="alt" data-copy="tokens" data-id="${esc(d.id)}">Tokens only</button></div>
+        </div>
+        <div class="grid">
+          <div class="chip light" data-design="${esc(d.id)}" data-chip></div>
+          <div class="pv"><div class="cap">Light</div><div class="pr light" data-design="${esc(d.id)}">${sample(d)}</div></div>
+          <div class="pv"><div class="cap">Dark</div><div class="pr dark" data-design="${esc(d.id)}">${sample(d)}</div></div>
+        </div>
+      </div>
+    </section>`).join('');
+
+  document.getElementById('rack').innerHTML = designs.map(d => `<a href="#${esc(d.id)}"><i data-design="${esc(d.id)}">${['accent','support','chart-3','ink'].map(t => `<span style="background:var(--pr-${t})"></span>`).join('')}</i>${esc(d.name)}</a>`).join('');
+
+  const fanColours = [];
+  designs.forEach(d => {
+    const chip = main.querySelector(`#${CSS.escape(d.id)} [data-chip]`);
+    chip.innerHTML = SWATCHES.map(t => { const c = resolve(chip, t); return `<div style="background:${c};color:${lum(c) > .55 ? '#141414' : '#fff'}"><span>${t}</span><code>${hex(c)}</code></div>`; }).join('') + `<footer>${esc(d.name)} · light</footer>`;
+    FAN.forEach(t => fanColours.push({ c: resolve(chip, t), t, n: d.name }));
+  });
+  drawFan(fanColours.slice(0, 16));
+};
+
+let fanData = [];
+const s = document.getElementById('fan');
+const drawFan = data => { if (data) fanData = data; const W = s.clientWidth, H = s.clientHeight; if (!W || !fanData.length) return;
+  const n = fanData.length, cw = Math.min(W * .16, 92), ch = Math.min(H * .82, cw * 3.6);
+  const px = W / 2, py = H - 18, spread = Math.min(130, 14 * n + 30);
+  s.innerHTML = `<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="3" dy="4" stdDeviation="3" flood-color="#5a1200" flood-opacity=".35"/></filter></defs>` +
+    fanData.map((f, i) => { const a = n === 1 ? 0 : -spread / 2 + spread * i / (n - 1);
+      const ink = lum(f.c) > .55 ? '#141414' : '#ffffff';
+      return `<g class="c" transform="rotate(${a.toFixed(1)} ${px} ${py})" filter="url(#sh)">
+        <rect x="${px - cw/2}" y="${py - ch}" width="${cw}" height="${ch}" rx="6" fill="#fffdf9"/>
+        <rect x="${px - cw/2 + 5}" y="${py - ch + 5}" width="${cw - 10}" height="${ch * .62}" rx="3" fill="${f.c}"/>
+        <text x="${px - cw/2 + 12}" y="${py - ch + 26}" font-size="12" font-weight="700" fill="${ink}" font-family="Archivo,sans-serif">${esc(f.t)}</text>
+</g>`; }).join('') +
+    `<circle cx="${px}" cy="${py - 22}" r="9" fill="#2a2a28"/><circle cx="${px - 2}" cy="${py - 24}" r="3" fill="#8a8a84"/>`;
+};
+const fanObs = new ResizeObserver(() => drawFan());
+fanObs.observe(s);
+
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  const id = b.dataset.id, css = b.dataset.copy === 'all' ? `${texts[id]}\n\n${baseText}` : texts[id];
+  try { await navigator.clipboard.writeText(css); toast(b.dataset.copy === 'all' ? 'Tokens and base copied' : 'Tokens copied'); }
+  catch { toast('Copy was blocked by the browser'); }
+});
+
+(async () => {
+  try {
+    const ids = await (await fetch('designs/index.json')).json();
+    baseText = await (await fetch('foundation/base.css')).text();
+    const designs = await Promise.all(ids.map(async id => {
+      const meta = await (await fetch(`designs/${encodeURIComponent(id)}/design.json`)).json();
+      texts[id] = await (await fetch(`designs/${encodeURIComponent(id)}/tokens.css`)).text();
+      const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `designs/${encodeURIComponent(id)}/tokens.css`;
+      await new Promise(r => { l.onload = l.onerror = r; document.head.appendChild(l); });
+      return { ...meta, id };
+    }));
+    render(designs);
+  } catch (err) {
+    document.getElementById('status').textContent = 'Could not load the designs. If you opened this file directly, serve the repo folder instead (for example: python3 -m http.server).';
+  }
+})();
+}
+</script>
+</body>
+</html>
