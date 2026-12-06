@@ -20,6 +20,11 @@
 [data-design="lovesick-os"] {
   color-scheme: light dark;
 
+  /* DotGothic16 sets very narrow word spaces in Latin text, so words run
+     together. Open them up (and the letters a touch) for the whole design. */
+  word-spacing: 0.2em;
+  letter-spacing: 0.02em;
+
   /* Colour: grounds and ink */
   --pr-bg:          light-dark(#f6ebfd, #170a33);
   --pr-surface:     light-dark(#fffaff, #241149);
@@ -55,14 +60,14 @@
   --pr-weight-display: 700;
   --pr-weight-body:    400;
   --pr-weight-strong:  700;
-  --pr-size-sm:      13px;
+  --pr-size-sm:      14px;
   --pr-size-body:    16px;
   --pr-size-lg:      20px;
   --pr-size-xl:      28px;
   --pr-size-display: clamp(34px, 5.5vw, 56px);
   --pr-leading-tight: 1.1;
   --pr-leading-body:  1.6;
-  --pr-tracking-display: 0.02em;
+  --pr-tracking-display: 0.04em;
 
   /* Space (the starter's 4px scale) */
   --pr-space-1: 4px;

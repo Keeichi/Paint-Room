@@ -58,7 +58,7 @@
 :where(.ls-window__btns > *:hover) { background: var(--pr-support); color: var(--pr-on-support); }
 :where(.ls-window__body) { padding: var(--pr-space-4); flex: 1; }
 :where(.ls-window__status) {
-  display: flex; gap: var(--pr-space-3); align-items: center;
+  display: flex; flex-wrap: wrap; gap: var(--pr-space-2) var(--pr-space-5); align-items: center;
   padding: 2px var(--pr-space-2); min-height: 18px;
   border-top: 2px solid var(--pr-surface-2);
   font-size: var(--pr-size-sm); color: var(--pr-ink-muted);
