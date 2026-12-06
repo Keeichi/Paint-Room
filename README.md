@@ -77,6 +77,27 @@ Rules for the artifact's own CSS:
 5. Preview locally: `python3 -m http.server` in the repo root, then open
    `http://localhost:8000`.
 6. Republish the gallery artifact with the new files.
+7. Make the design's **Design System artifact** (see below) and put its slug
+   and link in `design.json` under `designSystem` (replacing the Starter's).
+
+## Design System artifacts
+
+Every design also has a copy as a Claude **Design System** artifact, so it can
+be picked from the design systems menu when making an artifact, with no skill
+or copy-paste. Each one holds the design's tokens (light and dark), fonts,
+spacing and radii, every component from `base.css` and `extras.css` with a live
+preview, the design's pixel icons, and the `design.json` guidance as usage
+rules. Its `components/bundle.css` is `base.css` plus `extras.css`.
+
+**This repo is the main copy.** When a design changes here, refresh its Design
+System artifact to match (a re-sync from this repo).
+
+| Design | Design System artifact |
+| --- | --- |
+| Starter | [Paint Room Starter](https://claude.ai/artifact/LLkfMURRCAtMtdQVnBHYGh) |
+| Turbo Portal | [Turbo Portal](https://claude.ai/artifact/WNvqeJJfE6P9MuZwuo2bur) |
+| Lovesick OS | [Lovesick OS](https://claude.ai/artifact/915eQ1nngvNZPfb2PSFH7y) |
+| Heartbeat Homeroom | [Heartbeat Homeroom](https://claude.ai/artifact/F48YjC1HGBUj35kcxuqfBj) (built from PR 6; refresh after it merges) |
 
 A design may add extra tokens of its own (prefix them `--pr-x-<id>-`) but must
 never drop or rename a shared one. See [foundation/TOKENS.md](foundation/TOKENS.md).

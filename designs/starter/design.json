@@ -3,5 +3,6 @@
   "name": "Starter",
   "description": "A clean, neutral baseline: white and graphite, a cobalt accent, a signal-yellow highlight. Copy this folder to begin a new design.",
   "tags": ["neutral", "light + dark", "template"],
-  "modes": "both"
+  "modes": "both",
+  "designSystem": { "slug": "9c9fac62-6258-4fe9-960e-5f2d533b17aa", "url": "https://claude.ai/artifact/LLkfMURRCAtMtdQVnBHYGh" }
 }
