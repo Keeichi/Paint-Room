@@ -1,0 +1,99 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,600;1,700&family=Barlow+Semi+Condensed:wght@600;700&display=swap");
+/* ==========================================================================
+   Paint Room design: Turbo Portal
+   A circa-2000 game publisher's front page. Dark is the portal itself: deep
+   navy ground, royal blue panels framed in periwinkle, gold and orange for
+   the things you click. Light is the same site's white "featured" sidebar.
+
+   Display type is Barlow Condensed, and only its italic faces are loaded,
+   so every heading comes out slanted without touching base.css. Body is
+   Verdana, small and dense, the way the era set it.
+
+   Optional era components (heading with node rule, vertical BUY tab,
+   select + GO, tab bar, panels) are in extras.css beside this file. They
+   read only the tokens below.
+   ========================================================================== */
+
+:root,
+[data-design="turbo-portal"] {
+  color-scheme: light dark;
+
+  /* Colour: grounds and ink */
+  --pr-bg:          light-dark(#eef1ff, #07075a);
+  --pr-surface:     light-dark(#ffffff, #1717a3);
+  --pr-surface-2:   light-dark(#dbe2ff, #2a2fc2);
+  --pr-ink:         light-dark(#07075a, #ffffff);
+  --pr-ink-muted:   light-dark(#3b3f96, #c3ccff);
+  --pr-line:        light-dark(#7d95f5, #7d95f5);
+
+  /* Colour: brand */
+  --pr-accent:      light-dark(#ffc400, #ffc400);
+  --pr-on-accent:   light-dark(#07075a, #07075a);
+  --pr-link:        light-dark(#1717a3, #ffd84a);
+  --pr-support:     light-dark(#ff8a00, #ff8a00);
+  --pr-on-support:  light-dark(#07075a, #07075a);
+  --pr-focus:       light-dark(#1717a3, #ffd84a);
+
+  /* Colour: status */
+  --pr-success:     light-dark(#0b7a3b, #63f29a);
+  --pr-warning:     light-dark(#9a4b00, #ffb54d);
+  --pr-danger:      light-dark(#c0102e, #ff8597);
+
+  /* Colour: charts, in the order series should use them */
+  --pr-chart-1:     light-dark(#1717a3, #ffc400);
+  --pr-chart-2:     light-dark(#ff8a00, #8fa6ff);
+  --pr-chart-3:     light-dark(#e0a800, #ff8a00);
+  --pr-chart-4:     light-dark(#0f8fc2, #3fe0ff);
+  --pr-chart-5:     light-dark(#c4189a, #ff6bd8);
+
+  /* Type */
+  --pr-font-display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --pr-font-body:    Verdana, Geneva, Tahoma, sans-serif;
+  --pr-font-mono:    "Courier New", Courier, ui-monospace, monospace;
+  --pr-weight-display: 700;
+  --pr-weight-body:    400;
+  --pr-weight-strong:  700;
+  --pr-size-sm:      12px;
+  --pr-size-body:    14px;
+  --pr-size-lg:      19px;
+  --pr-size-xl:      30px;
+  --pr-size-display: clamp(38px, 6vw, 60px);
+  --pr-leading-tight: 0.95;
+  --pr-leading-body:  1.45;
+  --pr-tracking-display: 0.005em;
+
+  /* Space (tight: a dense portal) */
+  --pr-space-1: 3px;
+  --pr-space-2: 6px;
+  --pr-space-3: 9px;
+  --pr-space-4: 12px;
+  --pr-space-5: 18px;
+  --pr-space-6: 24px;
+  --pr-space-7: 36px;
+  --pr-space-8: 48px;
+
+  /* Shape: square controls, big swooping panel corners */
+  --pr-radius-sm:   2px;
+  --pr-radius-md:   4px;
+  --pr-radius-lg:   22px;
+  --pr-radius-pill: 999px;
+  --pr-border:      2px;
+
+  /* Depth: hard offset shadows and a bevel, no blur */
+  --pr-shadow-sm: inset 1px 1px 0 rgb(255 255 255 / .35), inset -1px -1px 0 rgb(0 0 40 / .3);
+  --pr-shadow-md: 3px 3px 0 light-dark(rgb(7 7 90 / .35), rgb(0 0 20 / .7));
+  --pr-shadow-lg: 6px 6px 0 light-dark(rgb(7 7 90 / .3), rgb(0 0 20 / .65));
+
+  /* Motion: snappy */
+  --pr-ease:     cubic-bezier(.3, 0, .2, 1);
+  --pr-duration: 110ms;
+
+  /* Extras: Turbo Portal only (used by extras.css) */
+  --pr-x-turbo-portal-frame:    light-dark(#7d95f5, #7d95f5);
+  --pr-x-turbo-portal-on-frame: #07075a;
+  --pr-x-turbo-portal-node:     light-dark(#5b73e6, #b4c3ff);
+  --pr-x-turbo-portal-go:       light-dark(#1717a3, #5fc2ff);
+  --pr-x-turbo-portal-font-sub: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+  --pr-x-turbo-portal-field:    #ffffff;
+  --pr-x-turbo-portal-on-field: #000000;
+}
