@@ -2,8 +2,18 @@
   "id": "heartbeat-homeroom",
   "name": "Heartbeat Homeroom",
   "description": "A late-90s school-life sim on a CRT. Light is spring term after school: petal-cream ground, slate-teal ink, lime-green console frames and sunny yellow command tiles under a sakura sky. Dark is the walk home at dusk with the frames glowing. Rounded heavy headings, dot-matrix dates and stats. Optional sim components and animated pixel icons live in extras.css.",
-  "tags": ["school sim", "late 90s", "sakura", "pixel", "lime frames"],
+  "tags": [
+    "school sim",
+    "late 90s",
+    "sakura",
+    "pixel",
+    "lime frames"
+  ],
   "modes": "both",
   "extras": "extras.css",
-  "guidance": "Always include extras.css. Make the page feel like a day in a school-life sim: put the main content in .hh-panel boxes (lime-framed dark slate) and use .hh-date for the page's date or title plate, .hh-tiles of .hh-tile for navigation or actions (mark the current one with aria-current so the pointing glove shows), .hh-stats for numbers, .hh-meter and .hh-hearts for progress, .hh-memo for a short to-do or note, .hh-cal for anything date-based, .hh-dialog for quotes or messages, .hh-hud for one or two headline numbers and .hh-ticker for a scrolling strip of updates. Use the animated pixel icons (<i class=\"hh-pix hh-pix--NAME\" aria-hidden=\"true\"></i>, names: heart book flask ball music phone letter sun cloud umbrella hand blossom) wherever an icon could fit: tiles, headings, buttons, list items, stats, calendar days. Keep them moving (don't add hh-pix--still). If no icon matches, use heart or blossom. Put a .hh-sky backdrop behind the top of the page with a few .hh-float icons drifting over it. Lots of motion is the point: don't override the transform or animation of these classes. Use dot-matrix mono (var(--pr-font-mono)) for dates, numbers and scores."
+  "guidance": "Always include extras.css. Make the page feel like a day in a school-life sim: put the main content in .hh-panel boxes (lime-framed dark slate) and use .hh-date for the page's date or title plate, .hh-tiles of .hh-tile for navigation or actions (mark the current one with aria-current so the pointing glove shows), .hh-stats for numbers, .hh-meter and .hh-hearts for progress, .hh-memo for a short to-do or note, .hh-cal for anything date-based, .hh-dialog for quotes or messages, .hh-hud for one or two headline numbers and .hh-ticker for a scrolling strip of updates. Use the animated pixel icons (<i class=\"hh-pix hh-pix--NAME\" aria-hidden=\"true\"></i>, names: heart book flask ball music phone letter sun cloud umbrella hand blossom) wherever an icon could fit: tiles, headings, buttons, list items, stats, calendar days. Keep them moving (don't add hh-pix--still). If no icon matches, use heart or blossom. Put a .hh-sky backdrop behind the top of the page with a few .hh-float icons drifting over it. Lots of motion is the point: don't override the transform or animation of these classes. Use dot-matrix mono (var(--pr-font-mono)) for dates, numbers and scores.",
+  "designSystem": {
+    "slug": "71cfd2d5-6815-4921-a7a8-aee0377c0026",
+    "url": "https://claude.ai/artifact/F48YjC1HGBUj35kcxuqfBj"
+  }
 }
