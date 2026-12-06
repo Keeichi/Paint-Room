@@ -3,5 +3,6 @@
   "name": "Turbo Portal",
   "description": "A circa-2000 game publisher's front page: deep navy, royal blue panels in periwinkle frames, gold and orange buttons, slanted condensed headlines and small dense Verdana. Optional era components live in extras.css.",
   "tags": ["Y2K", "game portal", "dark-first", "dense"],
-  "modes": "both"
+  "modes": "both",
+  "designSystem": { "slug": "ede8d1cf-6bab-44b2-af0f-a6f966dc5fc9", "url": "https://claude.ai/artifact/WNvqeJJfE6P9MuZwuo2bur" }
 }
