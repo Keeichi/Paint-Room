@@ -1,0 +1,63 @@
+# Publishes the live stylesheets (see "Live style" in README.md) to npm, where
+# jsDelivr serves them to artifacts. Runs when a design, base.css or live.json
+# changes on main, or by hand from the Actions tab.
+name: Publish live style
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - live.json
+      - designs/**
+      - foundation/base.css
+      - scripts/build-live.mjs
+      - npm/**
+      - .github/workflows/publish-live.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write   # lets npm trust this workflow (trusted publishing), no password needed
+
+concurrency:
+  group: publish-live
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      - name: Use an npm that supports trusted publishing
+        run: npm install -g npm@11
+
+      - name: Build stylesheets
+        run: node scripts/build-live.mjs
+
+      - name: Stamp a new version
+        working-directory: npm
+        run: npm version --no-git-tag-version "1.${{ github.run_number }}.${{ github.run_attempt }}"
+
+      - name: Publish to npm
+        working-directory: npm
+        env:
+          # Only needed for the very first publish, before trusted publishing is set up on npmjs.com.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --access public
+
+      - name: Ask jsDelivr to drop its cached copies
+        working-directory: npm/dist
+        run: |
+          sleep 20
+          for f in $(find . -name '*.css' -o -name '*.json' | sed 's#^\./##'); do
+            for tag in 1 latest; do
+              curl -fsS --retry 3 "https://purge.jsdelivr.net/npm/paint-room@$tag/$f" > /dev/null \
+                && echo "purged paint-room@$tag/$f" || echo "::warning::could not purge paint-room@$tag/$f"
+            done
+          done
