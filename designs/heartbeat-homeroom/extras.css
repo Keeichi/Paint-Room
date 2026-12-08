@@ -1,0 +1,342 @@
+/* ==========================================================================
+   Heartbeat Homeroom extras: optional school-life-sim components. Paste
+   after tokens.css and base.css. Everything sits in :where() like base.css,
+   so your own rules win.
+
+   .hh-day / .hh-night   force one mood on a region
+   .hh-frame             the lime double frame on anything
+   .hh-panel             dark slate panel in a lime frame (--band: translucent
+                         green strip)
+   .hh-date              date plate: <span class="hh-date__day--sun">SUN</span>
+   .hh-tiles / .hh-tile  yellow command tiles; [aria-current] or hover shows
+                         the pointing glove beside the tile
+   .hh-glove             stand-alone tapping glove pointer
+   .hh-stats / .hh-stat  stat sheet rows: <div class="hh-stat">Focus<b>040</b></div>
+                         (--up blinks a raised value)
+   .hh-dialog            dialog box (use with .hh-panel): __name, a "next" glove
+   .hh-type              typewriter wipe on one line (style="--chars:24")
+   .hh-memo              pinned notepad with a torn edge; __title
+   .hh-hud               TIME / SCORE box: __label, __value
+   .hh-meter             heartbeat gauge: __label, __bar (style="--value:0-100")
+   .hh-hearts            row of beating hearts (.hh-pix--off for empty ones)
+   .hh-cal               calendar: __head (--next greys it), __grid holding
+                         7 __wd then __day (--sun --sat --empty, aria-current)
+   .hh-ticker            scrolling news strip: __track (style="--speed:18s")
+   .hh-sky               sakura sky backdrop with falling petals
+   .hh-pix               animated pixel icon: --heart --book --flask --ball
+                         --music --phone --letter --sun --cloud --umbrella
+                         --hand --blossom (--still stops one)
+   .hh-float             decorative drifting icon on a backdrop
+
+   Motion is built in: panels and tiles pop in, tiles hop under the glove,
+   hearts beat, the memo sways, today's calendar box blinks, petals fall,
+   buttons get glossy and bounce with a beating heart. All of it stops for
+   visitors who ask for reduced motion (base.css handles that).
+   ========================================================================== */
+
+/* Pixel art, as inline SVG (original 16x16 drawings). */
+:root {
+  --pr-x-heartbeat-homeroom-i-heart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='2' y='1' width='4' height='1' fill='%231d3a3c'/%3E%3Crect x='10' y='1' width='4' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='2' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='2' width='4' height='1' fill='%23ff6fae'/%3E%3Crect x='6' y='2' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='9' y='2' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='10' y='2' width='4' height='1' fill='%23ff6fae'/%3E%3Crect x='14' y='2' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='3' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='3' width='1' height='1' fill='%23ff6fae'/%3E%3Crect x='2' y='3' width='2' height='1' fill='%23ffffff'/%3E%3Crect x='4' y='3' width='3' height='1' fill='%23ff6fae'/%3E%3Crect x='7' y='3' width='2' height='1' fill='%231d3a3c'/%3E%3Crect x='9' y='3' width='6' height='1' fill='%23ff6fae'/%3E%3Crect x='15' y='3' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='4' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='4' width='1' height='1' fill='%23ff6fae'/%3E%3Crect x='2' y='4' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='3' y='4' width='12' height='1' fill='%23ff6fae'/%3E%3Crect x='15' y='4' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='5' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='5' width='14' height='1' fill='%23ff6fae'/%3E%3Crect x='15' y='5' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='6' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='6' width='12' height='1' fill='%23ff6fae'/%3E%3Crect x='13' y='6' width='1' height='1' fill='%23e0344f'/%3E%3Crect x='14' y='6' width='1' height='1' fill='%23ff6fae'/%3E%3Crect x='15' y='6' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='7' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='7' width='10' height='1' fill='%23ff6fae'/%3E%3Crect x='12' y='7' width='1' height='1' fill='%23e0344f'/%3E%3Crect x='13' y='7' width='1' height='1' fill='%23ff6fae'/%3E%3Crect x='14' y='7' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='8' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='3' y='8' width='8' height='1' fill='%23ff6fae'/%3E%3Crect x='11' y='8' width='1' height='1' fill='%23e0344f'/%3E%3Crect x='12' y='8' width='1' height='1' fill='%23ff6fae'/%3E%3Crect x='13' y='8' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='3' y='9' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='9' width='8' height='1' fill='%23ff6fae'/%3E%3Crect x='12' y='9' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='10' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='5' y='10' width='6' height='1' fill='%23ff6fae'/%3E%3Crect x='11' y='10' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='5' y='11' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='6' y='11' width='4' height='1' fill='%23ff6fae'/%3E%3Crect x='10' y='11' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='6' y='12' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='7' y='12' width='2' height='1' fill='%23ff6fae'/%3E%3Crect x='9' y='12' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='7' y='13' width='2' height='1' fill='%231d3a3c'/%3E%3C/svg%3E");
+  --pr-x-heartbeat-homeroom-i-book: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='1' y='2' width='6' height='1' fill='%231d3a3c'/%3E%3Crect x='9' y='2' width='6' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='3' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='3' width='6' height='1' fill='%23ffffff'/%3E%3Crect x='7' y='3' width='2' height='1' fill='%231d3a3c'/%3E%3Crect x='9' y='3' width='6' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='3' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='4' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='4' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='2' y='4' width='4' height='1' fill='%23a8d4ff'/%3E%3Crect x='6' y='4' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='7' y='4' width='2' height='1' fill='%231d3a3c'/%3E%3Crect x='9' y='4' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='10' y='4' width='4' height='1' fill='%23a8d4ff'/%3E%3Crect x='14' y='4' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='4' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='5' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='5' width='6' height='1' fill='%23ffffff'/%3E%3Crect x='7' y='5' width='2' height='1' fill='%231d3a3c'/%3E%3Crect x='9' y='5' width='6' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='5' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='6' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='6' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='2' y='6' width='4' height='1' fill='%23a8d4ff'/%3E%3Crect x='6' y='6' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='7' y='6' width='2' height='1' fill='%231d3a3c'/%3E%3Crect x='9' y='6' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='10' y='6' width='3' height='1' fill='%23a8d4ff'/%3E%3Crect x='13' y='6' width='2' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='6' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='7' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='7' width='6' height='1' fill='%23ffffff'/%3E%3Crect x='7' y='7' width='2' height='1' fill='%231d3a3c'/%3E%3Crect x='9' y='7' width='6' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='7' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='8' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='8' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='2' y='8' width='3' height='1' fill='%23a8d4ff'/%3E%3Crect x='5' y='8' width='2' height='1' fill='%23ffffff'/%3E%3Crect x='7' y='8' width='2' height='1' fill='%231d3a3c'/%3E%3Crect x='9' y='8' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='10' y='8' width='4' height='1' fill='%23a8d4ff'/%3E%3Crect x='14' y='8' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='8' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='9' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='9' width='6' height='1' fill='%23ffffff'/%3E%3Crect x='7' y='9' width='2' height='1' fill='%231d3a3c'/%3E%3Crect x='9' y='9' width='6' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='9' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='10' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='10' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='2' y='10' width='4' height='1' fill='%23a8d4ff'/%3E%3Crect x='6' y='10' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='7' y='10' width='2' height='1' fill='%231d3a3c'/%3E%3Crect x='9' y='10' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='10' y='10' width='2' height='1' fill='%23a8d4ff'/%3E%3Crect x='12' y='10' width='3' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='10' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='11' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='11' width='6' height='1' fill='%23ffffff'/%3E%3Crect x='7' y='11' width='2' height='1' fill='%231d3a3c'/%3E%3Crect x='9' y='11' width='6' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='11' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='12' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='12' width='6' height='1' fill='%23e0344f'/%3E%3Crect x='7' y='12' width='2' height='1' fill='%231d3a3c'/%3E%3Crect x='9' y='12' width='6' height='1' fill='%23e0344f'/%3E%3Crect x='15' y='12' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='13' width='14' height='1' fill='%231d3a3c'/%3E%3C/svg%3E");
+  --pr-x-heartbeat-homeroom-i-flask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='5' y='0' width='6' height='1' fill='%231d3a3c'/%3E%3Crect x='6' y='1' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='7' y='1' width='2' height='1' fill='%23ffffff'/%3E%3Crect x='9' y='1' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='6' y='2' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='7' y='2' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='8' y='2' width='1' height='1' fill='%23a8d4ff'/%3E%3Crect x='9' y='2' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='6' y='3' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='7' y='3' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='8' y='3' width='1' height='1' fill='%23a8d4ff'/%3E%3Crect x='9' y='3' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='5' y='4' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='6' y='4' width='2' height='1' fill='%23ffffff'/%3E%3Crect x='8' y='4' width='1' height='1' fill='%23a8d4ff'/%3E%3Crect x='9' y='4' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='10' y='4' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='5' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='5' y='5' width='4' height='1' fill='%23ffffff'/%3E%3Crect x='9' y='5' width='1' height='1' fill='%23a8d4ff'/%3E%3Crect x='10' y='5' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='11' y='5' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='3' y='6' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='6' width='6' height='1' fill='%23ffffff'/%3E%3Crect x='10' y='6' width='1' height='1' fill='%23a8d4ff'/%3E%3Crect x='11' y='6' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='12' y='6' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='7' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='3' y='7' width='10' height='1' fill='%238fd14f'/%3E%3Crect x='13' y='7' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='8' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='3' y='8' width='1' height='1' fill='%238fd14f'/%3E%3Crect x='4' y='8' width='1' height='1' fill='%23fff2a8'/%3E%3Crect x='5' y='8' width='8' height='1' fill='%238fd14f'/%3E%3Crect x='13' y='8' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='9' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='9' width='7' height='1' fill='%238fd14f'/%3E%3Crect x='9' y='9' width='1' height='1' fill='%23fff2a8'/%3E%3Crect x='10' y='9' width='4' height='1' fill='%238fd14f'/%3E%3Crect x='14' y='9' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='10' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='10' width='1' height='1' fill='%238fd14f'/%3E%3Crect x='3' y='10' width='1' height='1' fill='%23fff2a8'/%3E%3Crect x='4' y='10' width='10' height='1' fill='%238fd14f'/%3E%3Crect x='14' y='10' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='11' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='11' width='6' height='1' fill='%238fd14f'/%3E%3Crect x='7' y='11' width='1' height='1' fill='%23fff2a8'/%3E%3Crect x='8' y='11' width='7' height='1' fill='%238fd14f'/%3E%3Crect x='15' y='11' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='12' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='12' width='14' height='1' fill='%238fd14f'/%3E%3Crect x='15' y='12' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='13' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='13' width='1' height='1' fill='%233f8f1f'/%3E%3Crect x='2' y='13' width='12' height='1' fill='%238fd14f'/%3E%3Crect x='14' y='13' width='1' height='1' fill='%233f8f1f'/%3E%3Crect x='15' y='13' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='14' width='14' height='1' fill='%231d3a3c'/%3E%3C/svg%3E");
+  --pr-x-heartbeat-homeroom-i-ball: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='5' y='1' width='6' height='1' fill='%231d3a3c'/%3E%3Crect x='3' y='2' width='2' height='1' fill='%231d3a3c'/%3E%3Crect x='5' y='2' width='4' height='1' fill='%23ffffff'/%3E%3Crect x='9' y='2' width='2' height='1' fill='%233f8fe6'/%3E%3Crect x='11' y='2' width='2' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='3' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='3' y='3' width='5' height='1' fill='%23ffffff'/%3E%3Crect x='8' y='3' width='4' height='1' fill='%233f8fe6'/%3E%3Crect x='12' y='3' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='13' y='3' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='4' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='3' y='4' width='4' height='1' fill='%23ffffff'/%3E%3Crect x='7' y='4' width='4' height='1' fill='%233f8fe6'/%3E%3Crect x='11' y='4' width='2' height='1' fill='%23ffffff'/%3E%3Crect x='13' y='4' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='5' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='5' width='1' height='1' fill='%233f8fe6'/%3E%3Crect x='3' y='5' width='4' height='1' fill='%23ffffff'/%3E%3Crect x='7' y='5' width='3' height='1' fill='%233f8fe6'/%3E%3Crect x='10' y='5' width='4' height='1' fill='%23ffffff'/%3E%3Crect x='14' y='5' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='6' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='6' width='2' height='1' fill='%233f8fe6'/%3E%3Crect x='4' y='6' width='9' height='1' fill='%23ffffff'/%3E%3Crect x='13' y='6' width='1' height='1' fill='%233f8fe6'/%3E%3Crect x='14' y='6' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='7' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='7' width='3' height='1' fill='%233f8fe6'/%3E%3Crect x='5' y='7' width='7' height='1' fill='%23ffffff'/%3E%3Crect x='12' y='7' width='2' height='1' fill='%233f8fe6'/%3E%3Crect x='14' y='7' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='8' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='8' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='3' y='8' width='3' height='1' fill='%233f8fe6'/%3E%3Crect x='6' y='8' width='5' height='1' fill='%23ffffff'/%3E%3Crect x='11' y='8' width='3' height='1' fill='%233f8fe6'/%3E%3Crect x='14' y='8' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='9' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='9' width='2' height='1' fill='%23ffffff'/%3E%3Crect x='4' y='9' width='3' height='1' fill='%233f8fe6'/%3E%3Crect x='7' y='9' width='3' height='1' fill='%23ffffff'/%3E%3Crect x='10' y='9' width='3' height='1' fill='%233f8fe6'/%3E%3Crect x='13' y='9' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='14' y='9' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='10' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='3' y='10' width='3' height='1' fill='%23ffffff'/%3E%3Crect x='6' y='10' width='6' height='1' fill='%233f8fe6'/%3E%3Crect x='12' y='10' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='13' y='10' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='11' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='3' y='11' width='4' height='1' fill='%23ffffff'/%3E%3Crect x='7' y='11' width='4' height='1' fill='%233f8fe6'/%3E%3Crect x='11' y='11' width='2' height='1' fill='%23ffffff'/%3E%3Crect x='13' y='11' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='3' y='12' width='2' height='1' fill='%231d3a3c'/%3E%3Crect x='5' y='12' width='6' height='1' fill='%23ffffff'/%3E%3Crect x='11' y='12' width='2' height='1' fill='%231d3a3c'/%3E%3Crect x='5' y='13' width='6' height='1' fill='%231d3a3c'/%3E%3C/svg%3E");
+  --pr-x-heartbeat-homeroom-i-music: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='6' y='1' width='9' height='1' fill='%231d3a3c'/%3E%3Crect x='6' y='2' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='7' y='2' width='7' height='1' fill='%239d85ee'/%3E%3Crect x='14' y='2' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='6' y='3' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='7' y='3' width='1' height='1' fill='%239d85ee'/%3E%3Crect x='8' y='3' width='5' height='1' fill='%231d3a3c'/%3E%3Crect x='13' y='3' width='1' height='1' fill='%239d85ee'/%3E%3Crect x='14' y='3' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='6' y='4' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='7' y='4' width='1' height='1' fill='%239d85ee'/%3E%3Crect x='8' y='4' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='12' y='4' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='13' y='4' width='1' height='1' fill='%239d85ee'/%3E%3Crect x='14' y='4' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='6' y='5' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='7' y='5' width='1' height='1' fill='%239d85ee'/%3E%3Crect x='8' y='5' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='12' y='5' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='13' y='5' width='1' height='1' fill='%239d85ee'/%3E%3Crect x='14' y='5' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='6' y='6' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='7' y='6' width='1' height='1' fill='%239d85ee'/%3E%3Crect x='8' y='6' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='12' y='6' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='13' y='6' width='1' height='1' fill='%239d85ee'/%3E%3Crect x='14' y='6' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='6' y='7' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='7' y='7' width='1' height='1' fill='%239d85ee'/%3E%3Crect x='8' y='7' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='12' y='7' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='13' y='7' width='1' height='1' fill='%239d85ee'/%3E%3Crect x='14' y='7' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='3' y='8' width='4' height='1' fill='%231d3a3c'/%3E%3Crect x='7' y='8' width='1' height='1' fill='%239d85ee'/%3E%3Crect x='8' y='8' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='10' y='8' width='3' height='1' fill='%231d3a3c'/%3E%3Crect x='13' y='8' width='1' height='1' fill='%239d85ee'/%3E%3Crect x='14' y='8' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='9' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='3' y='9' width='5' height='1' fill='%239d85ee'/%3E%3Crect x='8' y='9' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='10' y='9' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='11' y='9' width='3' height='1' fill='%239d85ee'/%3E%3Crect x='14' y='9' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='10' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='10' width='2' height='1' fill='%239d85ee'/%3E%3Crect x='4' y='10' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='5' y='10' width='3' height='1' fill='%239d85ee'/%3E%3Crect x='8' y='10' width='2' height='1' fill='%231d3a3c'/%3E%3Crect x='10' y='10' width='1' height='1' fill='%239d85ee'/%3E%3Crect x='11' y='10' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='12' y='10' width='2' height='1' fill='%239d85ee'/%3E%3Crect x='14' y='10' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='11' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='11' width='6' height='1' fill='%239d85ee'/%3E%3Crect x='8' y='11' width='2' height='1' fill='%231d3a3c'/%3E%3Crect x='10' y='11' width='4' height='1' fill='%239d85ee'/%3E%3Crect x='14' y='11' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='12' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='12' width='5' height='1' fill='%239d85ee'/%3E%3Crect x='7' y='12' width='3' height='1' fill='%231d3a3c'/%3E%3Crect x='10' y='12' width='3' height='1' fill='%239d85ee'/%3E%3Crect x='13' y='12' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='13' width='5' height='1' fill='%231d3a3c'/%3E%3Crect x='9' y='13' width='4' height='1' fill='%231d3a3c'/%3E%3C/svg%3E");
+  --pr-x-heartbeat-homeroom-i-phone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='9' y='1' width='2' height='1' fill='%231d3a3c'/%3E%3Crect x='9' y='2' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='10' y='2' width='1' height='1' fill='%23a8d4ff'/%3E%3Crect x='11' y='2' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='3' width='9' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='4' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='5' y='4' width='7' height='1' fill='%23f28a2e'/%3E%3Crect x='12' y='4' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='5' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='5' y='5' width='1' height='1' fill='%23f28a2e'/%3E%3Crect x='6' y='5' width='5' height='1' fill='%231d3a3c'/%3E%3Crect x='11' y='5' width='1' height='1' fill='%23f28a2e'/%3E%3Crect x='12' y='5' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='6' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='5' y='6' width='1' height='1' fill='%23f28a2e'/%3E%3Crect x='6' y='6' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='7' y='6' width='3' height='1' fill='%23a8d4ff'/%3E%3Crect x='10' y='6' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='11' y='6' width='1' height='1' fill='%23f28a2e'/%3E%3Crect x='12' y='6' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='7' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='5' y='7' width='1' height='1' fill='%23f28a2e'/%3E%3Crect x='6' y='7' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='7' y='7' width='3' height='1' fill='%23a8d4ff'/%3E%3Crect x='10' y='7' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='11' y='7' width='1' height='1' fill='%23f28a2e'/%3E%3Crect x='12' y='7' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='8' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='5' y='8' width='1' height='1' fill='%23f28a2e'/%3E%3Crect x='6' y='8' width='5' height='1' fill='%231d3a3c'/%3E%3Crect x='11' y='8' width='1' height='1' fill='%23f28a2e'/%3E%3Crect x='12' y='8' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='9' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='5' y='9' width='7' height='1' fill='%23f28a2e'/%3E%3Crect x='12' y='9' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='10' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='5' y='10' width='1' height='1' fill='%23f28a2e'/%3E%3Crect x='6' y='10' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='7' y='10' width='1' height='1' fill='%23f28a2e'/%3E%3Crect x='8' y='10' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='9' y='10' width='1' height='1' fill='%23f28a2e'/%3E%3Crect x='10' y='10' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='11' y='10' width='1' height='1' fill='%23f28a2e'/%3E%3Crect x='12' y='10' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='11' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='5' y='11' width='7' height='1' fill='%23f28a2e'/%3E%3Crect x='12' y='11' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='12' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='5' y='12' width='1' height='1' fill='%23f28a2e'/%3E%3Crect x='6' y='12' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='7' y='12' width='1' height='1' fill='%23f28a2e'/%3E%3Crect x='8' y='12' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='9' y='12' width='1' height='1' fill='%23f28a2e'/%3E%3Crect x='10' y='12' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='11' y='12' width='1' height='1' fill='%23f28a2e'/%3E%3Crect x='12' y='12' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='13' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='5' y='13' width='7' height='1' fill='%23f28a2e'/%3E%3Crect x='12' y='13' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='14' width='9' height='1' fill='%231d3a3c'/%3E%3C/svg%3E");
+  --pr-x-heartbeat-homeroom-i-letter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='0' y='2' width='16' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='3' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='3' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='2' y='3' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='3' y='3' width='10' height='1' fill='%23fff2a8'/%3E%3Crect x='13' y='3' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='14' y='3' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='3' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='4' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='4' width='2' height='1' fill='%23ffffff'/%3E%3Crect x='3' y='4' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='4' width='8' height='1' fill='%23fff2a8'/%3E%3Crect x='12' y='4' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='13' y='4' width='2' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='4' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='5' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='5' width='3' height='1' fill='%23ffffff'/%3E%3Crect x='4' y='5' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='5' y='5' width='6' height='1' fill='%23fff2a8'/%3E%3Crect x='11' y='5' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='12' y='5' width='3' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='5' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='6' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='6' width='4' height='1' fill='%23ffffff'/%3E%3Crect x='5' y='6' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='6' y='6' width='4' height='1' fill='%23fff2a8'/%3E%3Crect x='10' y='6' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='11' y='6' width='4' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='6' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='7' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='7' width='5' height='1' fill='%23ffffff'/%3E%3Crect x='6' y='7' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='7' y='7' width='2' height='1' fill='%23ff6fae'/%3E%3Crect x='9' y='7' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='10' y='7' width='5' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='7' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='8' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='8' width='5' height='1' fill='%23ffffff'/%3E%3Crect x='6' y='8' width='4' height='1' fill='%23ff6fae'/%3E%3Crect x='10' y='8' width='5' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='8' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='9' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='9' width='6' height='1' fill='%23ffffff'/%3E%3Crect x='7' y='9' width='2' height='1' fill='%23ff6fae'/%3E%3Crect x='9' y='9' width='6' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='9' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='10' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='10' width='14' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='10' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='11' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='11' width='14' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='11' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='12' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='12' width='14' height='1' fill='%23fff2a8'/%3E%3Crect x='15' y='12' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='13' width='16' height='1' fill='%231d3a3c'/%3E%3C/svg%3E");
+  --pr-x-heartbeat-homeroom-i-sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='7' y='0' width='2' height='1' fill='%23ffd23f'/%3E%3Crect x='2' y='1' width='1' height='1' fill='%23ffd23f'/%3E%3Crect x='7' y='1' width='2' height='1' fill='%23ffd23f'/%3E%3Crect x='13' y='1' width='1' height='1' fill='%23ffd23f'/%3E%3Crect x='3' y='2' width='1' height='1' fill='%23ffd23f'/%3E%3Crect x='12' y='2' width='1' height='1' fill='%23ffd23f'/%3E%3Crect x='6' y='3' width='4' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='4' width='2' height='1' fill='%231d3a3c'/%3E%3Crect x='6' y='4' width='4' height='1' fill='%23f28a2e'/%3E%3Crect x='10' y='4' width='2' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='5' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='5' y='5' width='2' height='1' fill='%23f28a2e'/%3E%3Crect x='7' y='5' width='2' height='1' fill='%23ffd23f'/%3E%3Crect x='9' y='5' width='2' height='1' fill='%23f28a2e'/%3E%3Crect x='11' y='5' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='6' width='2' height='1' fill='%23ffd23f'/%3E%3Crect x='3' y='6' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='6' width='2' height='1' fill='%23f28a2e'/%3E%3Crect x='6' y='6' width='1' height='1' fill='%23ffd23f'/%3E%3Crect x='7' y='6' width='1' height='1' fill='%23fff2a8'/%3E%3Crect x='8' y='6' width='2' height='1' fill='%23ffd23f'/%3E%3Crect x='10' y='6' width='2' height='1' fill='%23f28a2e'/%3E%3Crect x='12' y='6' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='14' y='6' width='2' height='1' fill='%23ffd23f'/%3E%3Crect x='0' y='7' width='2' height='1' fill='%23ffd23f'/%3E%3Crect x='3' y='7' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='7' width='1' height='1' fill='%23f28a2e'/%3E%3Crect x='5' y='7' width='1' height='1' fill='%23ffd23f'/%3E%3Crect x='6' y='7' width='1' height='1' fill='%23fff2a8'/%3E%3Crect x='7' y='7' width='4' height='1' fill='%23ffd23f'/%3E%3Crect x='11' y='7' width='1' height='1' fill='%23f28a2e'/%3E%3Crect x='12' y='7' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='14' y='7' width='2' height='1' fill='%23ffd23f'/%3E%3Crect x='3' y='8' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='8' width='1' height='1' fill='%23f28a2e'/%3E%3Crect x='5' y='8' width='6' height='1' fill='%23ffd23f'/%3E%3Crect x='11' y='8' width='1' height='1' fill='%23f28a2e'/%3E%3Crect x='12' y='8' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='3' y='9' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='9' width='2' height='1' fill='%23f28a2e'/%3E%3Crect x='6' y='9' width='4' height='1' fill='%23ffd23f'/%3E%3Crect x='10' y='9' width='2' height='1' fill='%23f28a2e'/%3E%3Crect x='12' y='9' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='10' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='5' y='10' width='6' height='1' fill='%23f28a2e'/%3E%3Crect x='11' y='10' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='11' width='2' height='1' fill='%231d3a3c'/%3E%3Crect x='6' y='11' width='4' height='1' fill='%23f28a2e'/%3E%3Crect x='10' y='11' width='2' height='1' fill='%231d3a3c'/%3E%3Crect x='3' y='12' width='1' height='1' fill='%23ffd23f'/%3E%3Crect x='6' y='12' width='4' height='1' fill='%231d3a3c'/%3E%3Crect x='12' y='12' width='1' height='1' fill='%23ffd23f'/%3E%3Crect x='2' y='13' width='1' height='1' fill='%23ffd23f'/%3E%3Crect x='13' y='13' width='1' height='1' fill='%23ffd23f'/%3E%3Crect x='7' y='14' width='2' height='1' fill='%23ffd23f'/%3E%3Crect x='7' y='15' width='2' height='1' fill='%23ffd23f'/%3E%3C/svg%3E");
+  --pr-x-heartbeat-homeroom-i-cloud: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='6' y='3' width='4' height='1' fill='%231d3a3c'/%3E%3Crect x='5' y='4' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='6' y='4' width='4' height='1' fill='%23ffffff'/%3E%3Crect x='10' y='4' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='5' width='3' height='1' fill='%231d3a3c'/%3E%3Crect x='5' y='5' width='6' height='1' fill='%23ffffff'/%3E%3Crect x='11' y='5' width='2' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='6' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='6' width='11' height='1' fill='%23ffffff'/%3E%3Crect x='13' y='6' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='7' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='7' width='12' height='1' fill='%23ffffff'/%3E%3Crect x='14' y='7' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='8' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='8' width='14' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='8' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='9' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='9' width='13' height='1' fill='%23ffffff'/%3E%3Crect x='14' y='9' width='1' height='1' fill='%23a8d4ff'/%3E%3Crect x='15' y='9' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='10' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='10' width='1' height='1' fill='%23a8d4ff'/%3E%3Crect x='2' y='10' width='11' height='1' fill='%23ffffff'/%3E%3Crect x='13' y='10' width='2' height='1' fill='%23a8d4ff'/%3E%3Crect x='15' y='10' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='11' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='11' width='12' height='1' fill='%23a8d4ff'/%3E%3Crect x='14' y='11' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='12' width='12' height='1' fill='%231d3a3c'/%3E%3C/svg%3E");
+  --pr-x-heartbeat-homeroom-i-umbrella: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='7' y='1' width='2' height='1' fill='%231d3a3c'/%3E%3Crect x='5' y='2' width='2' height='1' fill='%231d3a3c'/%3E%3Crect x='7' y='2' width='2' height='1' fill='%23e0344f'/%3E%3Crect x='9' y='2' width='2' height='1' fill='%231d3a3c'/%3E%3Crect x='3' y='3' width='2' height='1' fill='%231d3a3c'/%3E%3Crect x='5' y='3' width='2' height='1' fill='%23e0344f'/%3E%3Crect x='7' y='3' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='8' y='3' width='3' height='1' fill='%23e0344f'/%3E%3Crect x='11' y='3' width='2' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='4' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='3' y='4' width='3' height='1' fill='%23e0344f'/%3E%3Crect x='6' y='4' width='2' height='1' fill='%23ffffff'/%3E%3Crect x='8' y='4' width='5' height='1' fill='%23e0344f'/%3E%3Crect x='13' y='4' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='5' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='5' width='4' height='1' fill='%23e0344f'/%3E%3Crect x='6' y='5' width='2' height='1' fill='%23ffffff'/%3E%3Crect x='8' y='5' width='6' height='1' fill='%23e0344f'/%3E%3Crect x='14' y='5' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='6' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='6' width='3' height='1' fill='%23e0344f'/%3E%3Crect x='5' y='6' width='3' height='1' fill='%23ffffff'/%3E%3Crect x='8' y='6' width='6' height='1' fill='%23e0344f'/%3E%3Crect x='14' y='6' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='7' width='16' height='1' fill='%231d3a3c'/%3E%3Crect x='7' y='8' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='8' y='8' width='1' height='1' fill='%239a5a2c'/%3E%3Crect x='7' y='9' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='8' y='9' width='1' height='1' fill='%239a5a2c'/%3E%3Crect x='7' y='10' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='8' y='10' width='1' height='1' fill='%239a5a2c'/%3E%3Crect x='7' y='11' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='8' y='11' width='1' height='1' fill='%239a5a2c'/%3E%3Crect x='7' y='12' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='8' y='12' width='1' height='1' fill='%239a5a2c'/%3E%3Crect x='4' y='13' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='5' y='13' width='1' height='1' fill='%239a5a2c'/%3E%3Crect x='7' y='13' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='8' y='13' width='1' height='1' fill='%239a5a2c'/%3E%3Crect x='4' y='14' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='5' y='14' width='3' height='1' fill='%239a5a2c'/%3E%3Crect x='8' y='14' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='5' y='15' width='3' height='1' fill='%231d3a3c'/%3E%3C/svg%3E");
+  --pr-x-heartbeat-homeroom-i-hand: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='5' y='3' width='10' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='4' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='5' y='4' width='10' height='1' fill='%23ffffff'/%3E%3Crect x='15' y='4' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='5' width='3' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='5' width='3' height='1' fill='%23ffffff'/%3E%3Crect x='7' y='5' width='8' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='6' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='6' width='2' height='1' fill='%23a8d4ff'/%3E%3Crect x='3' y='6' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='6' width='4' height='1' fill='%23ffffff'/%3E%3Crect x='8' y='6' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='7' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='7' width='2' height='1' fill='%23a8d4ff'/%3E%3Crect x='3' y='7' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='7' width='5' height='1' fill='%23ffffff'/%3E%3Crect x='9' y='7' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='8' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='8' width='2' height='1' fill='%23a8d4ff'/%3E%3Crect x='3' y='8' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='8' width='3' height='1' fill='%23ffffff'/%3E%3Crect x='7' y='8' width='3' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='9' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='9' width='2' height='1' fill='%23a8d4ff'/%3E%3Crect x='3' y='9' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='9' width='5' height='1' fill='%23ffffff'/%3E%3Crect x='9' y='9' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='0' y='10' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='10' width='2' height='1' fill='%23a8d4ff'/%3E%3Crect x='3' y='10' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='10' width='3' height='1' fill='%23ffffff'/%3E%3Crect x='7' y='10' width='3' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='11' width='3' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='11' width='5' height='1' fill='%23ffffff'/%3E%3Crect x='9' y='11' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='12' width='5' height='1' fill='%231d3a3c'/%3E%3C/svg%3E");
+  --pr-x-heartbeat-homeroom-i-blossom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='6' y='1' width='4' height='1' fill='%231d3a3c'/%3E%3Crect x='5' y='2' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='6' y='2' width='4' height='1' fill='%23ffc2da'/%3E%3Crect x='10' y='2' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='3' width='2' height='1' fill='%231d3a3c'/%3E%3Crect x='5' y='3' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='6' y='3' width='1' height='1' fill='%23ffc2da'/%3E%3Crect x='7' y='3' width='2' height='1' fill='%23ff6fae'/%3E%3Crect x='9' y='3' width='1' height='1' fill='%23ffc2da'/%3E%3Crect x='10' y='3' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='12' y='3' width='2' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='4' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='4' width='2' height='1' fill='%23ffc2da'/%3E%3Crect x='4' y='4' width='2' height='1' fill='%231d3a3c'/%3E%3Crect x='6' y='4' width='1' height='1' fill='%23ffc2da'/%3E%3Crect x='7' y='4' width='2' height='1' fill='%23ff6fae'/%3E%3Crect x='9' y='4' width='1' height='1' fill='%23ffc2da'/%3E%3Crect x='10' y='4' width='2' height='1' fill='%231d3a3c'/%3E%3Crect x='12' y='4' width='2' height='1' fill='%23ffc2da'/%3E%3Crect x='14' y='4' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='5' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='5' width='1' height='1' fill='%23ffc2da'/%3E%3Crect x='3' y='5' width='2' height='1' fill='%23ff6fae'/%3E%3Crect x='5' y='5' width='1' height='1' fill='%23ffc2da'/%3E%3Crect x='6' y='5' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='7' y='5' width='2' height='1' fill='%23ffc2da'/%3E%3Crect x='9' y='5' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='10' y='5' width='1' height='1' fill='%23ffc2da'/%3E%3Crect x='11' y='5' width='2' height='1' fill='%23ff6fae'/%3E%3Crect x='13' y='5' width='1' height='1' fill='%23ffc2da'/%3E%3Crect x='14' y='5' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='6' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='3' y='6' width='1' height='1' fill='%23ffc2da'/%3E%3Crect x='4' y='6' width='2' height='1' fill='%23ff6fae'/%3E%3Crect x='6' y='6' width='1' height='1' fill='%23ffc2da'/%3E%3Crect x='7' y='6' width='2' height='1' fill='%23ffd23f'/%3E%3Crect x='9' y='6' width='1' height='1' fill='%23ffc2da'/%3E%3Crect x='10' y='6' width='2' height='1' fill='%23ff6fae'/%3E%3Crect x='12' y='6' width='1' height='1' fill='%23ffc2da'/%3E%3Crect x='13' y='6' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='3' y='7' width='2' height='1' fill='%231d3a3c'/%3E%3Crect x='5' y='7' width='2' height='1' fill='%23ffc2da'/%3E%3Crect x='7' y='7' width='2' height='1' fill='%23ffd23f'/%3E%3Crect x='9' y='7' width='2' height='1' fill='%23ffc2da'/%3E%3Crect x='11' y='7' width='2' height='1' fill='%231d3a3c'/%3E%3Crect x='3' y='8' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='4' y='8' width='3' height='1' fill='%23ffc2da'/%3E%3Crect x='7' y='8' width='2' height='1' fill='%23ffd23f'/%3E%3Crect x='9' y='8' width='3' height='1' fill='%23ffc2da'/%3E%3Crect x='12' y='8' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='9' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='3' y='9' width='1' height='1' fill='%23ffc2da'/%3E%3Crect x='4' y='9' width='2' height='1' fill='%23ff6fae'/%3E%3Crect x='6' y='9' width='4' height='1' fill='%23ffc2da'/%3E%3Crect x='10' y='9' width='2' height='1' fill='%23ff6fae'/%3E%3Crect x='12' y='9' width='1' height='1' fill='%23ffc2da'/%3E%3Crect x='13' y='9' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='10' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='10' width='1' height='1' fill='%23ffc2da'/%3E%3Crect x='3' y='10' width='2' height='1' fill='%23ff6fae'/%3E%3Crect x='5' y='10' width='1' height='1' fill='%23ffc2da'/%3E%3Crect x='6' y='10' width='4' height='1' fill='%231d3a3c'/%3E%3Crect x='10' y='10' width='1' height='1' fill='%23ffc2da'/%3E%3Crect x='11' y='10' width='2' height='1' fill='%23ff6fae'/%3E%3Crect x='13' y='10' width='1' height='1' fill='%23ffc2da'/%3E%3Crect x='14' y='10' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='1' y='11' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='11' width='4' height='1' fill='%23ffc2da'/%3E%3Crect x='6' y='11' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='9' y='11' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='10' y='11' width='4' height='1' fill='%23ffc2da'/%3E%3Crect x='14' y='11' width='1' height='1' fill='%231d3a3c'/%3E%3Crect x='2' y='12' width='4' height='1' fill='%231d3a3c'/%3E%3Crect x='10' y='12' width='4' height='1' fill='%231d3a3c'/%3E%3C/svg%3E");
+}
+
+/* Mood ------------------------------------------------------------------ */
+:where(.hh-day)   { color-scheme: light; }
+:where(.hh-night) { color-scheme: dark; }
+:where(.hh-day, .hh-night) { color: var(--pr-ink); }
+
+/* Frame + panel --------------------------------------------------------- */
+/* The lime double frame: a dark hairline, a fat lime band, a dark hairline. */
+:where(.hh-frame, .hh-panel, .hh-date, .hh-ticker) {
+  border: 3px solid var(--pr-x-heartbeat-homeroom-frame);
+  border-radius: var(--pr-radius-md);
+  box-shadow:
+    0 0 0 2px var(--pr-x-heartbeat-homeroom-frame-lo),
+    inset 0 0 0 2px var(--pr-x-heartbeat-homeroom-frame-lo),
+    inset 0 3px 0 2px rgb(255 255 255 / .08),
+    var(--pr-shadow-md);
+}
+:where(.hh-panel) {
+  background: var(--pr-x-heartbeat-homeroom-panel);
+  color: var(--pr-x-heartbeat-homeroom-panel-ink);
+  padding: var(--pr-space-4) var(--pr-space-5);
+  backdrop-filter: blur(2px);
+}
+:where(.hh-panel) :where(a) { color: var(--pr-x-heartbeat-homeroom-frame-hi); }
+:where(.hh-panel) :where(h1, h2, h3, h4) { color: var(--pr-x-heartbeat-homeroom-frame-hi); }
+:where(.hh-panel--band) {
+  background: var(--pr-x-heartbeat-homeroom-band);
+  border-color: transparent; box-shadow: var(--pr-shadow-sm);
+  border-radius: 0; text-align: center;
+}
+
+/* Date plate ------------------------------------------------------------ */
+:where(.hh-date) {
+  display: inline-flex; align-items: baseline; gap: .6em;
+  padding: 6px 16px; background: var(--pr-x-heartbeat-homeroom-panel);
+  color: var(--pr-x-heartbeat-homeroom-panel-ink);
+  font: var(--pr-size-lg)/1.2 var(--pr-font-mono); letter-spacing: .08em; white-space: nowrap;
+}
+:where(.hh-date__day) { color: var(--pr-x-heartbeat-homeroom-frame-hi); }
+:where(.hh-date__day--sun) { color: #ffa3b3; }
+:where(.hh-date__day--sat) { color: #a8d0ff; }
+
+/* Command tiles ---------------------------------------------------------- */
+:where(.hh-tiles) { display: grid; grid-template-columns: repeat(var(--cols, 3), 64px); gap: 12px 30px; padding-right: 30px; }
+:where(.hh-tile) {
+  position: relative; display: grid; place-items: center; width: 64px; height: 52px; padding: 0;
+  background: linear-gradient(var(--pr-x-heartbeat-homeroom-tile-hi), var(--pr-x-heartbeat-homeroom-tile) 45%);
+  border: 2px solid var(--pr-x-heartbeat-homeroom-tile-lo); border-radius: 12px;
+  box-shadow: inset 0 -4px 0 var(--pr-x-heartbeat-homeroom-tile-lo), 0 3px 0 rgb(0 0 0 / .25);
+  color: var(--pr-on-support); font: var(--pr-weight-strong) 11px/1 var(--pr-font-body);
+  cursor: pointer; text-decoration: none;
+  transition: transform var(--pr-duration) var(--pr-ease), filter var(--pr-duration) var(--pr-ease);
+}
+:where(.hh-tile) .hh-pix { width: 36px; height: 36px; }
+:where(.hh-tile:hover, .hh-tile:focus-visible) { transform: translateY(-4px) rotate(-3deg); filter: brightness(1.08) saturate(1.2); }
+:where(.hh-tile:active) { transform: translateY(1px); box-shadow: inset 0 -1px 0 var(--pr-x-heartbeat-homeroom-tile-lo); }
+/* The pointing glove sits next to the picked or hovered tile. */
+:where(.hh-tile[aria-current], .hh-tile:hover, .hh-tile:focus-visible)::after {
+  content: ""; position: absolute; right: -30px; top: 50%; width: 28px; height: 28px; margin-top: -14px;
+  background: var(--pr-x-heartbeat-homeroom-i-hand) center / contain no-repeat; image-rendering: pixelated;
+  transform: scaleX(-1); z-index: 2; pointer-events: none;
+  animation: hh-poke-left .5s steps(1, end) infinite;
+}
+:where(.hh-tiles:hover) .hh-tile[aria-current]:not(:hover)::after { display: none; }
+
+/* Pointing glove (stand-alone, e.g. "next" or a list marker) -------------- */
+:where(.hh-glove) {
+  display: inline-block; width: 32px; height: 32px; vertical-align: middle;
+  background: var(--pr-x-heartbeat-homeroom-i-hand) center / contain no-repeat; image-rendering: pixelated;
+  animation: hh-poke .5s steps(1, end) infinite;
+}
+
+/* Stat sheet ------------------------------------------------------------ */
+:where(.hh-stats) { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--pr-space-3); }
+:where(.hh-stats > .hh-panel) { display: grid; gap: 6px; padding: var(--pr-space-3) var(--pr-space-5); }
+:where(.hh-stat) {
+  display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: var(--pr-space-3);
+  font: var(--pr-size-lg)/1.3 var(--pr-font-mono); letter-spacing: .12em;
+}
+:where(.hh-stat > b) { font-weight: 400; font-variant-numeric: tabular-nums; color: var(--pr-x-heartbeat-homeroom-panel-ink); }
+:where(.hh-stat > b)::before { content: "\2022"; margin-right: .5em; color: var(--pr-x-heartbeat-homeroom-frame); }
+:where(.hh-stat--up > b) { color: var(--pr-x-heartbeat-homeroom-frame-hi); animation: hh-blink .6s steps(1, end) 6; }
+
+/* Dialog box ------------------------------------------------------------ */
+:where(.hh-dialog) { position: relative; padding: var(--pr-space-4) var(--pr-space-6) var(--pr-space-6) var(--pr-space-5); font: var(--pr-size-lg)/1.7 var(--pr-font-mono); letter-spacing: .06em; }
+:where(.hh-dialog__name) { color: var(--pr-x-heartbeat-homeroom-frame-hi); margin-right: .6em; }
+:where(.hh-dialog__name)::after { content: ":"; }
+:where(.hh-dialog p) { margin: 0; max-width: none; }
+/* The "next" marker: a glove tapping in the corner. */
+:where(.hh-dialog)::after {
+  content: ""; position: absolute; right: 14px; bottom: 10px; width: 28px; height: 28px;
+  background: var(--pr-x-heartbeat-homeroom-i-hand) center / contain no-repeat; image-rendering: pixelated;
+  rotate: 90deg; animation: hh-tap .6s steps(1, end) infinite;
+}
+/* Typewriter wipe for one line of text: set --chars to its length. */
+:where(.hh-type) {
+  display: inline-block; white-space: nowrap; max-width: 100%;
+  animation: hh-type calc(var(--chars, 30) * 55ms) steps(var(--chars, 30), end) both;
+}
+
+/* Memo (pinned notepad with a torn edge) --------------------------------- */
+:where(.hh-memo) {
+  position: relative; padding: var(--pr-space-5) var(--pr-space-5) var(--pr-space-6);
+  background:
+    repeating-linear-gradient(transparent 0 calc(1.9em - 1px), color-mix(in srgb, var(--pr-x-heartbeat-homeroom-rule) 45%, transparent) 0 1.9em) 0 3.4em / 100% calc(100% - 4.6em) no-repeat,
+    var(--pr-x-heartbeat-homeroom-paper);
+  color: var(--pr-x-heartbeat-homeroom-paper-ink); line-height: 1.9;
+  border: 2px solid #cfc8b4; border-bottom: 0;
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 10px) no-repeat, radial-gradient(circle 10px at 50% 0, #000 98%, #0000) bottom / 20px 10px repeat-x;
+  transform-origin: 50% 0; animation: hh-sway 3s ease-in-out infinite alternate;
+}
+:where(.hh-memo__title) {
+  display: block; margin: 0 0 .5em; padding-bottom: .1em; text-align: center;
+  font: var(--pr-weight-display) var(--pr-size-lg)/1.3 var(--pr-font-display);
+  border-bottom: 3px double var(--pr-x-heartbeat-homeroom-rule);
+}
+:where(.hh-memo)::before, :where(.hh-memo)::after {
+  content: ""; position: absolute; top: 12px; width: 14px; height: 14px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff6cc, var(--pr-x-heartbeat-homeroom-pin) 45%, #6e5310);
+  box-shadow: 0 2px 0 rgb(0 0 0 / .3);
+}
+:where(.hh-memo)::before { left: 14px; }
+:where(.hh-memo)::after { right: 14px; }
+
+/* HUD: TIME / SCORE boxes ------------------------------------------------ */
+:where(.hh-hud) {
+  display: inline-flex; align-items: baseline; gap: var(--pr-space-3);
+  padding: 4px var(--pr-space-4); border-radius: var(--pr-radius-sm);
+  background: linear-gradient(rgb(255 255 255 / .18), transparent 50%), var(--pr-x-heartbeat-homeroom-hud);
+  color: #fff; box-shadow: inset 0 0 0 2px rgb(255 255 255 / .35), var(--pr-shadow-sm);
+}
+:where(.hh-hud__label) { font: 800 var(--pr-size-lg)/1 var(--pr-font-display); font-style: italic; letter-spacing: .04em; }
+:where(.hh-hud__value) {
+  margin-left: auto; font: 800 clamp(30px, 4vw, 44px)/1 var(--pr-font-display); font-variant-numeric: tabular-nums; letter-spacing: .02em;
+  color: #e9f3ff; -webkit-text-stroke: 1.5px #0d3a86; paint-order: stroke fill;
+  text-shadow: 3px 3px 0 #0d3a86;
+}
+
+/* Heartbeat meter + hearts ---------------------------------------------- */
+:where(.hh-meter) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--pr-space-3); }
+:where(.hh-meter__label) {
+  font: 800 var(--pr-size-lg)/.95 var(--pr-font-display); font-style: italic; letter-spacing: .03em;
+  color: #fff; -webkit-text-stroke: 4px var(--pr-x-heartbeat-homeroom-heart); paint-order: stroke fill;
+}
+:where(.hh-meter__bar) {
+  position: relative; height: 18px; border: 2px solid var(--pr-ink); border-radius: 3px;
+  background: color-mix(in srgb, var(--pr-surface) 70%, transparent); overflow: hidden;
+}
+:where(.hh-meter__bar)::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--value, 50) * 1%);
+  background: repeating-linear-gradient(-45deg, rgb(255 255 255 / .35) 0 6px, transparent 0 12px) 0 0 / 34px 100%, var(--pr-x-heartbeat-homeroom-heart);
+  animation: hh-fill 1.2s var(--pr-ease) both, hh-stripes .6s linear infinite;
+}
+:where(.hh-hearts) { display: inline-flex; gap: 4px; }
+:where(.hh-hearts > .hh-pix) { width: 32px; height: 32px; }
+:where(.hh-hearts > .hh-pix:nth-child(2)) { animation-delay: .1s; }
+:where(.hh-hearts > .hh-pix:nth-child(3)) { animation-delay: .2s; }
+:where(.hh-hearts > .hh-pix:nth-child(4)) { animation-delay: .3s; }
+:where(.hh-hearts > .hh-pix:nth-child(5)) { animation-delay: .4s; }
+:where(.hh-hearts > .hh-pix--off) { filter: grayscale(1) opacity(.45); animation: none; }
+
+/* Calendar -------------------------------------------------------------- */
+:where(.hh-cal) {
+  background: var(--pr-surface); color: var(--pr-ink);
+  border: 3px solid #c9c7bd; border-radius: 4px; box-shadow: var(--pr-shadow-md); overflow: hidden;
+}
+:where(.hh-cal__head) { padding: 8px 12px; background: var(--pr-x-heartbeat-homeroom-month); }
+:where(.hh-cal__head > *) {
+  display: inline-block; padding: 0 14px; background: var(--pr-x-heartbeat-homeroom-paper); color: var(--pr-x-heartbeat-homeroom-paper-ink);
+  font: var(--pr-size-xl)/1.2 var(--pr-font-mono); letter-spacing: .06em;
+}
+:where(.hh-cal__head--next) { background: #8c9396; }
+:where(.hh-cal__grid) { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; padding: 2px; background: color-mix(in srgb, var(--pr-ink) 25%, var(--pr-surface)); }
+:where(.hh-cal__wd) {
+  text-align: center; font: var(--pr-size-sm)/1.6 var(--pr-font-mono); letter-spacing: .08em;
+  background: var(--pr-surface-2); color: var(--pr-ink);
+}
+:where(.hh-cal__wd:first-child) { background: #c8243e; color: #fff; }
+:where(.hh-cal__wd:nth-child(7)) { background: #2463c4; color: #fff; }
+:where(.hh-cal__day) {
+  position: relative; min-height: 58px; padding: 2px 4px; background: var(--pr-surface);
+  font: var(--pr-size-lg)/1 var(--pr-font-mono); transition: background var(--pr-duration);
+}
+:where(.hh-cal__day:hover) { background: var(--pr-surface-2); }
+:where(.hh-cal__day) .hh-pix { position: absolute; right: 3px; bottom: 3px; width: 26px; height: 26px; }
+:where(.hh-cal__day--sun) { color: var(--pr-x-heartbeat-homeroom-holiday); }
+:where(.hh-cal__day--sat) { color: var(--pr-x-heartbeat-homeroom-saturday); }
+:where(.hh-cal__day--empty) { background: color-mix(in srgb, var(--pr-surface-2) 60%, var(--pr-surface)); }
+:where(.hh-cal__day[aria-current]) { box-shadow: inset 0 0 0 3px var(--pr-x-heartbeat-homeroom-saturday); animation: hh-blink-box .8s steps(1, end) infinite; }
+
+/* Ticker (scrolling news strip) ----------------------------------------- */
+:where(.hh-ticker) { overflow: hidden; background: var(--pr-x-heartbeat-homeroom-panel); color: var(--pr-x-heartbeat-homeroom-panel-ink); padding: 6px 0; font: var(--pr-size-body)/1.4 var(--pr-font-mono); letter-spacing: .08em; }
+:where(.hh-ticker__track) { display: inline-flex; gap: 3em; padding-left: 100%; white-space: nowrap; animation: hh-marquee var(--speed, 18s) linear infinite; }
+:where(.hh-ticker:hover) .hh-ticker__track { animation-play-state: paused; }
+
+/* Sakura sky with falling petals ------------------------------------------ */
+:where(.hh-sky) {
+  position: relative; isolation: isolate; overflow: hidden;
+  background: linear-gradient(var(--pr-x-heartbeat-homeroom-sky-top), var(--pr-x-heartbeat-homeroom-sky-low));
+}
+:where(.hh-sky)::before, :where(.hh-sky)::after {
+  content: ""; position: absolute; inset: -200px 0 0; z-index: -1; pointer-events: none;
+  background-image:
+    radial-gradient(6px 4px at 20px 30px, var(--pr-x-heartbeat-homeroom-petal) 90%, #0000),
+    radial-gradient(4px 6px at 110px 90px, var(--pr-x-heartbeat-homeroom-petal) 90%, #0000),
+    radial-gradient(5px 3px at 170px 20px, #fff 90%, #0000),
+    radial-gradient(6px 4px at 60px 150px, var(--pr-x-heartbeat-homeroom-petal) 90%, #0000);
+  background-size: 200px 200px;
+  animation: hh-petals 9s linear infinite;
+}
+:where(.hh-sky)::after { background-size: 280px 260px; opacity: .7; animation-name: hh-petals-2; animation-duration: 14s; filter: blur(.5px); }
+
+/* Buttons and cards: glossy, bouncy ------------------------------------- */
+:where(.pr) :where(.pr-btn) {
+  background-image: linear-gradient(rgb(255 255 255 / .32), rgb(255 255 255 / 0) 55%);
+  box-shadow: inset 0 -3px 0 rgb(0 0 0 / .18), var(--pr-shadow-sm);
+}
+:where(.pr) :where(.pr-btn--ghost) { background-image: none; box-shadow: none; }
+:where(.pr) :where(.pr-btn:hover) { transform: translateY(-3px) scale(1.04); }
+:where(.pr) :where(.pr-btn:hover)::before { content: ""; width: 20px; height: 20px; background: var(--pr-x-heartbeat-homeroom-i-heart) center / contain no-repeat; image-rendering: pixelated; animation: hh-beat .5s steps(1, end) infinite; }
+:where(.pr) :where(.pr-card) { transition: transform var(--pr-duration) var(--pr-ease); }
+:where(.pr) :where(.pr-card:hover) { transform: translateY(-3px) rotate(-.4deg); }
+:where(.pr) :where(.pr-badge:hover) { animation: hh-wiggle .4s steps(1, end) infinite; }
+
+/* Entrances ------------------------------------------------------------- */
+:where(.hh-panel, .hh-memo, .hh-cal, .hh-tile, .hh-hud) { animation-name: hh-pop; animation-duration: .5s; animation-timing-function: var(--pr-ease); animation-fill-mode: backwards; }
+:where(.hh-memo) { animation: hh-pop .5s var(--pr-ease) backwards, hh-sway 3s ease-in-out .5s infinite alternate; }
+:where(.hh-tile:nth-child(2)) { animation-delay: .04s; } :where(.hh-tile:nth-child(3)) { animation-delay: .08s; }
+:where(.hh-tile:nth-child(4)) { animation-delay: .12s; } :where(.hh-tile:nth-child(5)) { animation-delay: .16s; }
+:where(.hh-tile:nth-child(6)) { animation-delay: .2s; }  :where(.hh-tile:nth-child(7)) { animation-delay: .24s; }
+:where(.hh-tile:nth-child(8)) { animation-delay: .28s; } :where(.hh-tile:nth-child(9)) { animation-delay: .32s; }
+
+/* Pixel icons ----------------------------------------------------------- */
+/* Original 16x16 pixel art, drawn as inline SVG so nothing loads from
+   outside:  <i class="hh-pix hh-pix--heart" aria-hidden="true"></i>
+   Icons: heart book flask ball music phone letter sun cloud umbrella hand
+   blossom. Each loops its own choppy, GIF-like animation and grows under
+   the pointer. Add .hh-pix--still to stop one. Sizes in multiples of 16px
+   stay crisp. */
+:where(.hh-pix) {
+  display: inline-block; width: 32px; height: 32px; vertical-align: middle; flex: none;
+  background: var(--pr-x-heartbeat-homeroom-pix) center / contain no-repeat; image-rendering: pixelated;
+  animation: var(--pr-x-heartbeat-homeroom-pix-anim, hh-hop) var(--pr-x-heartbeat-homeroom-pix-speed, .8s) steps(1, end) infinite;
+  transition: transform var(--pr-duration) var(--pr-ease);
+}
+:where(.hh-pix--heart)    { --pr-x-heartbeat-homeroom-pix: var(--pr-x-heartbeat-homeroom-i-heart);    --pr-x-heartbeat-homeroom-pix-anim: hh-beat;   --pr-x-heartbeat-homeroom-pix-speed: .7s; }
+:where(.hh-pix--book)     { --pr-x-heartbeat-homeroom-pix: var(--pr-x-heartbeat-homeroom-i-book);     --pr-x-heartbeat-homeroom-pix-anim: hh-flap;   --pr-x-heartbeat-homeroom-pix-speed: 1s; }
+:where(.hh-pix--flask)    { --pr-x-heartbeat-homeroom-pix: var(--pr-x-heartbeat-homeroom-i-flask);    --pr-x-heartbeat-homeroom-pix-anim: hh-wiggle; --pr-x-heartbeat-homeroom-pix-speed: .6s; }
+:where(.hh-pix--ball)     { --pr-x-heartbeat-homeroom-pix: var(--pr-x-heartbeat-homeroom-i-ball);     --pr-x-heartbeat-homeroom-pix-anim: hh-bounce; --pr-x-heartbeat-homeroom-pix-speed: .7s; }
+:where(.hh-pix--music)    { --pr-x-heartbeat-homeroom-pix: var(--pr-x-heartbeat-homeroom-i-music);    --pr-x-heartbeat-homeroom-pix-anim: hh-bop;    --pr-x-heartbeat-homeroom-pix-speed: .6s; }
+:where(.hh-pix--phone)    { --pr-x-heartbeat-homeroom-pix: var(--pr-x-heartbeat-homeroom-i-phone);    --pr-x-heartbeat-homeroom-pix-anim: hh-ring;   --pr-x-heartbeat-homeroom-pix-speed: 1.2s; }
+:where(.hh-pix--letter)   { --pr-x-heartbeat-homeroom-pix: var(--pr-x-heartbeat-homeroom-i-letter);   --pr-x-heartbeat-homeroom-pix-anim: hh-hop;    --pr-x-heartbeat-homeroom-pix-speed: .8s; }
+:where(.hh-pix--sun)      { --pr-x-heartbeat-homeroom-pix: var(--pr-x-heartbeat-homeroom-i-sun);      --pr-x-heartbeat-homeroom-pix-anim: hh-spin;   --pr-x-heartbeat-homeroom-pix-speed: 1.6s; }
+:where(.hh-pix--cloud)    { --pr-x-heartbeat-homeroom-pix: var(--pr-x-heartbeat-homeroom-i-cloud);    --pr-x-heartbeat-homeroom-pix-anim: hh-drift;  --pr-x-heartbeat-homeroom-pix-speed: 1.4s; }
+:where(.hh-pix--umbrella) { --pr-x-heartbeat-homeroom-pix: var(--pr-x-heartbeat-homeroom-i-umbrella); --pr-x-heartbeat-homeroom-pix-anim: hh-rock;   --pr-x-heartbeat-homeroom-pix-speed: .9s; }
+:where(.hh-pix--hand)     { --pr-x-heartbeat-homeroom-pix: var(--pr-x-heartbeat-homeroom-i-hand);     --pr-x-heartbeat-homeroom-pix-anim: hh-poke;   --pr-x-heartbeat-homeroom-pix-speed: .5s; }
+:where(.hh-pix--blossom)  { --pr-x-heartbeat-homeroom-pix: var(--pr-x-heartbeat-homeroom-i-blossom);  --pr-x-heartbeat-homeroom-pix-anim: hh-twirl;  --pr-x-heartbeat-homeroom-pix-speed: 1.6s; }
+:where(.hh-pix--still) { animation: none; }
+:where(.hh-pix:hover, a:hover > .hh-pix, button:hover > .hh-pix, .hh-tile:hover .hh-pix, .hh-tile:focus-visible .hh-pix, .hh-cal__day:hover .hh-pix) { transform: scale(1.35); }
+
+/* Drifting decoration: put .hh-float on a pixel icon over a backdrop. */
+:where(.hh-float) { animation: hh-float 2.4s steps(6, end) infinite alternate, var(--pr-x-heartbeat-homeroom-pix-anim, hh-hop) var(--pr-x-heartbeat-homeroom-pix-speed, .8s) steps(1, end) infinite; }
+:where(.hh-float:nth-child(2n)) { animation-duration: 3.1s, var(--pr-x-heartbeat-homeroom-pix-speed, .8s); animation-delay: -.8s, 0s; }
+:where(.hh-float:nth-child(3n)) { animation-duration: 2.7s, var(--pr-x-heartbeat-homeroom-pix-speed, .8s); animation-delay: -1.6s, 0s; }
+
+/* Keyframes ------------------------------------------------------------- */
+@keyframes hh-hop    { 0% { translate: 0 0; } 50% { translate: 0 -4px; } }
+@keyframes hh-beat   { 0% { scale: 1; } 25% { scale: 1.2; } 50% { scale: 1.05; } 75% { scale: 1.2; } }
+@keyframes hh-flap   { 0% { scale: 1 1; } 50% { scale: .8 1.05; } }
+@keyframes hh-wiggle { 0% { rotate: -8deg; } 50% { rotate: 8deg; } }
+@keyframes hh-bounce { 0% { translate: 0 0; scale: 1.1 .9; } 25% { translate: 0 -6px; scale: 1; } 50% { translate: 0 -9px; } 75% { translate: 0 -5px; } }
+@keyframes hh-bop    { 0% { translate: 0 0; rotate: -8deg; } 50% { translate: 0 -3px; rotate: 8deg; } }
+@keyframes hh-ring   { 0%, 50% { rotate: 0deg; } 55% { rotate: -14deg; } 60% { rotate: 14deg; } 65% { rotate: -14deg; } 70% { rotate: 14deg; } 75% { rotate: 0deg; } }
+@keyframes hh-spin   { 0% { rotate: 0deg; } 25% { rotate: 22deg; } 50% { rotate: 45deg; } 75% { rotate: 67deg; } }
+@keyframes hh-drift  { 0% { translate: -3px 0; } 50% { translate: 3px 0; } }
+@keyframes hh-rock   { 0% { rotate: -10deg; } 50% { rotate: 10deg; } }
+@keyframes hh-poke   { 0% { translate: 0 0; } 50% { translate: 4px 0; } }
+@keyframes hh-poke-left { 0% { translate: 0 0; } 50% { translate: -4px 0; } }
+@keyframes hh-tap    { 0% { translate: 0 0; } 50% { translate: 0 4px; } }
+@keyframes hh-twirl  { 0% { rotate: 0deg; scale: 1; } 25% { rotate: 18deg; scale: 1.1; } 50% { rotate: 36deg; scale: 1; } 75% { rotate: 54deg; scale: 1.1; } }
+@keyframes hh-float  { from { translate: 0 0; } to { translate: 8px -22px; } }
+@keyframes hh-blink  { 50% { opacity: .2; } }
+@keyframes hh-blink-box { 50% { box-shadow: inset 0 0 0 3px transparent; } }
+@keyframes hh-type   { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes hh-sway   { from { rotate: -1deg; } to { rotate: 1deg; } }
+@keyframes hh-pop    { from { opacity: 0; transform: translateY(14px) scale(.9); } }
+@keyframes hh-fill   { from { width: 0; } }
+@keyframes hh-stripes { to { background-position: 34px 0, 0 0; } }
+@keyframes hh-marquee { to { transform: translateX(-100%); } }
+@keyframes hh-petals { from { background-position: 0 0; } to { background-position: 200px 200px; } }
+@keyframes hh-petals-2 { from { background-position: 0 0; } to { background-position: -280px 260px; } }

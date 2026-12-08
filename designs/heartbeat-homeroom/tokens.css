@@ -1,0 +1,111 @@
+@import url("https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap");
+/* ==========================================================================
+   Paint Room design: Heartbeat Homeroom
+   A late-90s school-life sim on a CRT. Light is spring term after school:
+   petal-cream ground, white pages, slate-teal ink, a lime-green frame
+   colour and sunny yellow command tiles under a sakura sky. Dark is the
+   walk home at dusk: night-slate ground with the same lime frames glowing.
+   Rounded heavy type for headings, dot-matrix digits for dates and stats.
+   Optional sim components (lime-framed panels, yellow tiles, a pointing
+   glove, a pinned memo, a calendar, a heartbeat meter, falling petals and
+   animated pixel icons) live in extras.css.
+   ========================================================================== */
+
+:root,
+[data-design="heartbeat-homeroom"] {
+  color-scheme: light dark;
+
+  /* Colour: grounds and ink */
+  --pr-bg:          light-dark(#fdf6f3, #0f2124);
+  --pr-surface:     light-dark(#ffffff, #183236);
+  --pr-surface-2:   light-dark(#edf5e3, #22444a);
+  --pr-ink:         light-dark(#1b3033, #f1f6ea);
+  --pr-ink-muted:   light-dark(#4b6265, #a9c2be);
+  --pr-line:        light-dark(#c8dcbc, #36646a);
+
+  /* Colour: brand */
+  --pr-accent:      light-dark(#3b7d12, #9be05a);
+  --pr-on-accent:   light-dark(#ffffff, #0f2124);
+  --pr-link:        light-dark(#2f6a0c, #b4ec7c);
+  --pr-support:     light-dark(#ffd23f, #ffd23f);
+  --pr-on-support:  light-dark(#2a2108, #2a2108);
+  --pr-focus:       light-dark(#2f6fd0, #ffd23f);
+
+  /* Colour: status */
+  --pr-success:     light-dark(#2f7a1a, #8fe07a);
+  --pr-warning:     light-dark(#9a5300, #ffb54a);
+  --pr-danger:      light-dark(#c8243e, #ff8a9e);
+
+  /* Colour: charts, in the order series should use them */
+  --pr-chart-1:     light-dark(#5aa82a, #9be05a);
+  --pr-chart-2:     light-dark(#ff5fa2, #ff8fbf);
+  --pr-chart-3:     light-dark(#3274cc, #7fb6ff);
+  --pr-chart-4:     light-dark(#ef8a2c, #ffaa5c);
+  --pr-chart-5:     light-dark(#e3b51c, #ffd23f);
+
+  /* Type */
+  --pr-font-display: "M PLUS Rounded 1c", "Arial Rounded MT Bold", ui-rounded, system-ui, sans-serif;
+  --pr-font-body:    "M PLUS Rounded 1c", ui-rounded, system-ui, sans-serif;
+  --pr-font-mono:    "DotGothic16", ui-monospace, "MS Gothic", monospace;
+  --pr-weight-display: 800;
+  --pr-weight-body:    500;
+  --pr-weight-strong:  800;
+  --pr-size-sm:      13px;
+  --pr-size-body:    16px;
+  --pr-size-lg:      20px;
+  --pr-size-xl:      28px;
+  --pr-size-display: clamp(34px, 5.4vw, 56px);
+  --pr-leading-tight: 1.08;
+  --pr-leading-body:  1.6;
+  --pr-tracking-display: .01em;
+
+  /* Space (a 4px-based scale) */
+  --pr-space-1: 4px;
+  --pr-space-2: 8px;
+  --pr-space-3: 12px;
+  --pr-space-4: 16px;
+  --pr-space-5: 24px;
+  --pr-space-6: 32px;
+  --pr-space-7: 48px;
+  --pr-space-8: 64px;
+
+  /* Shape: soft, rounded console frames */
+  --pr-radius-sm:   6px;
+  --pr-radius-md:   10px;
+  --pr-radius-lg:   16px;
+  --pr-radius-pill: 999px;
+  --pr-border:      2px;
+
+  /* Depth: chunky drop shadows, like sprites lifted off a backdrop */
+  --pr-shadow-sm: 0 2px 0 light-dark(rgb(27 48 51 / .14), rgb(0 0 0 / .45));
+  --pr-shadow-md: 0 3px 0 light-dark(rgb(27 48 51 / .16), rgb(0 0 0 / .5)), 0 10px 22px light-dark(rgb(27 48 51 / .12), rgb(0 0 0 / .45));
+  --pr-shadow-lg: 0 4px 0 light-dark(rgb(27 48 51 / .18), rgb(0 0 0 / .5)), 0 22px 48px light-dark(rgb(27 48 51 / .18), rgb(0 0 0 / .55));
+
+  /* Motion: springy, a little bouncy */
+  --pr-ease:     cubic-bezier(.34, 1.56, .64, 1);
+  --pr-duration: 180ms;
+
+  /* Extras: sim UI colours used by extras.css */
+  --pr-x-heartbeat-homeroom-panel:     rgb(22 50 54 / .9);   /* dark slate dialog panel, both modes */
+  --pr-x-heartbeat-homeroom-panel-ink: #f4f8ee;
+  --pr-x-heartbeat-homeroom-frame:     #8fd14f;              /* lime frame */
+  --pr-x-heartbeat-homeroom-frame-hi:  #d6f6aa;
+  --pr-x-heartbeat-homeroom-frame-lo:  #2f6a14;
+  --pr-x-heartbeat-homeroom-tile:      #ffd23f;              /* yellow command tile */
+  --pr-x-heartbeat-homeroom-tile-hi:   #fff1a6;
+  --pr-x-heartbeat-homeroom-tile-lo:   #c4920c;
+  --pr-x-heartbeat-homeroom-heart:     #ff5fa2;
+  --pr-x-heartbeat-homeroom-holiday:   light-dark(#c8243e, #ff8a9e); /* Sundays */
+  --pr-x-heartbeat-homeroom-saturday:  light-dark(#2463c4, #8fc0ff);
+  --pr-x-heartbeat-homeroom-month:     #ef8a2c;              /* calendar month tab */
+  --pr-x-heartbeat-homeroom-on-month:  #2a1606;
+  --pr-x-heartbeat-homeroom-paper:     #fffdf5;              /* memo paper, both modes */
+  --pr-x-heartbeat-homeroom-paper-ink: #1b3033;
+  --pr-x-heartbeat-homeroom-rule:      #a994f0;
+  --pr-x-heartbeat-homeroom-pin:       #c9a23a;
+  --pr-x-heartbeat-homeroom-hud:       #2f6fc8;              /* TIME / SCORE boxes */
+  --pr-x-heartbeat-homeroom-band:      rgb(46 128 34 / .82); /* translucent green band */
+  --pr-x-heartbeat-homeroom-sky-top:   light-dark(#9fd3ff, #1c2c5c);
+  --pr-x-heartbeat-homeroom-sky-low:   light-dark(#ffe0ee, #7a4a7e);
+  --pr-x-heartbeat-homeroom-petal:     light-dark(#ff9cc6, #ffb8d6);
+}
